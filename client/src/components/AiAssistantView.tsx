@@ -137,40 +137,40 @@ Estoy articulado con el **Catálogo Oficial de Fuentes Jurídicas de Colombia** 
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Banner Principal de Inteligencia Jurídica */}
-      <div className="bg-navy-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      {/* Banner Principal de Inteligencia Jurídica — Liquid Glass Dark */}
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <Bot className="w-3.5 h-3.5 text-blue-400" /> Asistente de Estrategia Jurídica
+          <div className="flex items-center gap-2.5 mb-2 flex-wrap">
+            <span className="px-3 py-0.5 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] border border-[#AB8C52]/40 text-[10px] font-semibold micro-label flex items-center gap-1.5">
+              <Bot className="w-3.5 h-3.5 text-[#AB8C52]" /> Asistente de Estrategia Jurídica
             </span>
-            <span className="text-xs text-slate-400">Ley 2113 de 2021 · SUIN-JURISCOL · Altas Cortes</span>
-            <span className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-              isAiLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+            <span className="text-xs text-[#B0A38B] font-mono">Ley 2113 de 2021 · SUIN-JURISCOL · Altas Cortes</span>
+            <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
+              isAiLive ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-[#AB8C52]/15 text-[#E8D4AE] border border-[#AB8C52]/35'
             }`}>
               {isAiLive ? 'Gemini 2.5 Live Oficial' : 'Motor Heurístico Colombiano'}
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
-            LexFlow Copilot — Análisis Prospectivo & Estrategia Procesal
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-[#FCFBF9]">
+            GlobalLegal Copilot — Análisis Prospectivo & Estrategia Procesal
           </h1>
-          <p className="text-sm text-slate-300 max-w-3xl leading-relaxed mt-1">
+          <p className="text-sm text-[#D5D2CA] max-w-3xl leading-relaxed mt-1.5">
             Analice cualquier expediente contra el catálogo oficial de leyes, decretos y precedentes de relatoría.
             Genere el prospecto del caso, prepare audiencias con sus materiales de apoyo y conozca qué recursos agotar.
           </p>
         </div>
 
         {/* Selector Rápido de Caso Vinculado */}
-        <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700/80 w-full lg:w-80 shrink-0">
-          <label className="block text-[11px] font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-            <Briefcase className="w-3.5 h-3.5 text-blue-400" /> Caso para Análisis Contextual:
+        <div className="bg-white/[0.06] p-3.5 rounded-2xl border border-white/[0.12] w-full lg:w-80 shrink-0">
+          <label className="block text-[11px] font-semibold text-[#E8D4AE] mb-1.5 flex items-center gap-1.5">
+            <Briefcase className="w-3.5 h-3.5 text-[#AB8C52]" /> Caso para Análisis Contextual:
           </label>
           <select
             value={selectedCaseId}
             onChange={e => handleSelectCase(e.target.value)}
-            className="w-full text-xs p-2 rounded-lg bg-navy-900 border border-slate-600 text-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full text-xs p-2.5 rounded-xl bg-[#141413] border border-white/[0.14] text-[#FCFBF9] font-medium focus:outline-none focus:ring-2 focus:ring-[#AB8C52]"
           >
             <option value="">-- Redactar Asunto Libre --</option>
             {cases.map(c => (
@@ -182,9 +182,9 @@ Estoy articulado con el **Catálogo Oficial de Fuentes Jurídicas de Colombia** 
         </div>
       </div>
 
-      {/* Tarjeta de Resumen del Caso Seleccionado */}
+      {/* Tarjeta de Resumen del Caso Seleccionado — Liquid Glass */}
       {selectedCase && (
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+        <div className="liquid-glass p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="font-bold text-slate-800 text-sm">{selectedCase.caseNumber}: {selectedCase.title}</span>
@@ -352,7 +352,7 @@ Estoy articulado con el **Catálogo Oficial de Fuentes Jurídicas de Colombia** 
 
           {/* Resultados del Prospecto */}
           {analysisResult && (
-            <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="space-y-6 animate-view-enter">
               
               {/* Teoría del Caso (Fáctica, Probatoria y Jurídica) */}
               {analysisResult.theoryOfTheCase && (

@@ -1,6 +1,7 @@
 import { 
   LegalCase, 
   LegalAction, 
+  PetitionDeadlineReminder,
   LegalDocumentRecord, 
   LegalDraft, 
   DashboardMetrics, 
@@ -158,6 +159,12 @@ export const api = {
     const query = params ? '?' + new URLSearchParams(params).toString() : '';
     const res = await fetch(`${API_BASE}/actions${query}`, { credentials: 'include' });
     if (!res.ok) throw new Error('Error al obtener actuaciones');
+    return res.json();
+  },
+
+  getPetitionDeadlineReminders: async (): Promise<PetitionDeadlineReminder[]> => {
+    const res = await fetch(`${API_BASE}/calendar/petition-reminders`, { credentials: 'include' });
+    if (!res.ok) throw new Error('Error al calcular vencimientos de derechos de petición');
     return res.json();
   },
 

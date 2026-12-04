@@ -25,6 +25,7 @@ import {
 import { OfficialSource, LegalArea, User, LegalCase } from '../types';
 import { api } from '../services/api';
 import { ENRICHED_OFFICIAL_SOURCES } from '../data/jurisprudenceLinesData';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface SourcesViewProps {
   currentUser: User | null;
@@ -259,30 +260,30 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
   const isSupervisorOrDirector = currentUser?.role === 'SUPERVISOR' || currentUser?.role === 'DIRECTOR';
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Banner Superior de Garantía Jurídica y Relatoría */}
-      <div className="bg-gradient-to-r from-slate-950 via-navy-900 to-blue-950 text-white rounded-2xl p-6 shadow-xl border border-blue-900/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Banner Superior de Garantía Jurídica y Relatoría — Liquid Glass Dark */}
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-[#AB8C52]/12 rounded-full blur-3xl pointer-events-none" />
         
-        <div className="space-y-2 z-10 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-blue-400" /> Relatorías & Dogmática Judicial
+        <div className="space-y-2.5 z-10 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-3 py-0.5 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] border border-[#AB8C52]/40 text-[10px] font-semibold micro-label flex items-center gap-1.5">
+              <Scale className="w-3.5 h-3.5 text-[#AB8C52]" /> Relatorías & Dogmática Judicial
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-[#B0A38B] font-mono">
               Corte Constitucional · CSJ · Consejo de Estado · SUIN
             </span>
-            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3 h-3" /> Respaldo Activo
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-[#FCFBF9] flex items-center gap-2">
             <span>Repositorio de Fuentes Oficiales & Relatorías</span>
           </h1>
 
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#D5D2CA] leading-relaxed">
             Consulte y analice directamente en la plataforma los extractos de relatoría, descriptores temáticos, 
             tesis vinculantes y códigos de la República. Revise cada providencia en nuestro visor interno y utilícela a un clic 
             en sus borradores de Word y expedientes en curso.
@@ -292,7 +293,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
         <div className="flex flex-col sm:flex-row gap-2.5 shrink-0 z-10">
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/30 transition-all border border-blue-400/30"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#AB8C52] hover:bg-[#C2A267] text-[#141413] font-semibold text-xs transition-colors btn-press"
           >
             <Plus className="w-4 h-4" />
             <span>Incorporar Fuente</span>
@@ -500,9 +501,9 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
       {/* ========================================================================= */}
       {/* MODAL / VISOR INTERACTIVO DE RELATORÍA Y DOCTRINA VINCULANTE              */}
       {/* ========================================================================= */}
-      {activeSource && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+      <ModalShell isOpen={!!activeSource} onClose={() => setActiveSource(null)} maxWidthClass="max-w-3xl">
+        {activeSource && (
+          <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full max-h-[90vh] flex flex-col overflow-hidden">
             {/* Header del Visor */}
             <div className="p-5 bg-gradient-to-r from-slate-900 to-navy-900 text-white flex items-start justify-between gap-4 border-b border-slate-800">
               <div className="space-y-1">
@@ -671,7 +672,7 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                     handleUseInDraft(activeSource);
                     setActiveSource(null);
                   }}
-                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm flex items-center gap-1.5 btn-press"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Utilizar en Borrador (Word)</span>
@@ -679,13 +680,12 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
       {/* Modal para Registrar Nueva Fuente */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 animate-in fade-in zoom-in-95">
+      <ModalShell isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} maxWidthClass="max-w-lg">
+        <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full p-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-blue-600" />
@@ -783,15 +783,14 @@ export const SourcesView: React.FC<SourcesViewProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-sm disabled:opacity-50"
+                  className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-sm disabled:opacity-50 btn-press"
                 >
                   {submitting ? 'Guardando...' : 'Registrar Fuente'}
                 </button>
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </ModalShell>
 
     </div>
   );

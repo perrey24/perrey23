@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { GovernanceOverview, AuditLogEntry, UserRole } from '../types';
 import { api } from '../services/api';
+import { TableSkeleton } from './ui/PremiumPrimitives';
 
 interface GovernanceViewProps {
   onShowToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
@@ -93,21 +94,21 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
   const uniqueEvents = Array.from(new Set(auditLogs.map(l => l.event)));
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-7">
       
-      {/* Header Institucional */}
-      <div className="bg-navy-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* Header Institucional — Liquid Glass Dark */}
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Seguridad y Trazabilidad Institucional
+          <div className="flex items-center gap-2.5 mb-2 flex-wrap">
+            <span className="px-3 py-0.5 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] border border-[#AB8C52]/40 text-[10px] font-semibold micro-label flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#AB8C52]" /> Seguridad y Trazabilidad Institucional
             </span>
-            <span className="text-xs text-slate-400">Ley 1581 de 2012 · Ley 2113 de 2021</span>
+            <span className="text-xs text-[#B0A38B] font-mono">Ley 1581 de 2012 · Ley 2113 de 2021</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-[#FCFBF9]">
             Gobernanza, Integraciones y Bitácora de Auditoría
           </h1>
-          <p className="text-sm text-slate-300 max-w-3xl leading-relaxed mt-1">
+          <p className="text-sm text-[#D5D2CA] max-w-3xl leading-relaxed mt-1.5">
             Registro inmutable de actividades en el sistema, estado de integraciones con entidades públicas
             y salvaguardas de confidencialidad para consultorios jurídicos y firmas legales en Colombia.
           </p>
@@ -116,9 +117,9 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
         <button
           onClick={loadData}
           disabled={refreshing}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-all shadow-sm shrink-0"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#AB8C52] hover:bg-[#C2A267] text-[#141413] text-xs font-semibold transition-colors shrink-0 btn-press"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-blue-400' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
           <span>Actualizar Bitácora</span>
         </button>
       </div>
@@ -126,53 +127,53 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
       {/* Grid de 2 Columnas: Salvaguardas & Integraciones */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        {/* Integraciones con Entidades y Servicios */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-            <Activity className="w-5 h-5 text-blue-600" />
-            <h2 className="font-bold text-slate-800 text-sm">Estado de Integraciones Externas</h2>
+        {/* Integraciones con Entidades y Servicios — Liquid Glass */}
+        <div className="liquid-glass rounded-3xl p-6 space-y-4">
+          <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#D3D3CA]/80">
+            <Activity className="w-4 h-4 text-[#806430]" />
+            <h2 className="font-serif text-lg text-[#141413]">Estado de Integraciones Externas</h2>
           </div>
 
           <div className="space-y-3">
             {governance?.integrations.map((item, idx) => (
-              <div key={idx} className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1.5">
+              <div key={idx} className="p-4 bg-[#FCFBF9]/90 rounded-2xl border border-[#D3D3CA] space-y-1.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <h4 className="font-bold text-xs text-slate-800">{item.name}</h4>
+                  <h4 className="font-semibold text-xs text-[#141413]">{item.name}</h4>
                   {getStatusBadge(item.status)}
                 </div>
-                <p className="text-[11px] text-slate-600 leading-relaxed">{item.detail}</p>
+                <p className="text-[11px] text-[#636262] leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Salvaguardas Institucionales y Protección de Datos */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4 flex flex-col justify-between">
+        {/* Salvaguardas Institucionales y Protección de Datos — Liquid Glass */}
+        <div className="liquid-glass rounded-3xl p-6 space-y-4 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-              <Lock className="w-5 h-5 text-indigo-600" />
-              <h2 className="font-bold text-slate-800 text-sm">Salvaguardas Jurídicas y Protección de Datos</h2>
+            <div className="flex items-center gap-2.5 pb-3.5 border-b border-[#D3D3CA]/80">
+              <Lock className="w-4 h-4 text-[#806430]" />
+              <h2 className="font-serif text-lg text-[#141413]">Salvaguardas Jurídicas y Protección de Datos</h2>
             </div>
 
-            <ul className="space-y-2.5 mt-3">
+            <ul className="space-y-3 mt-4">
               {governance?.safeguards.map((safeguard, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="leading-snug">{safeguard}</span>
+                <li key={idx} className="flex items-start gap-2.5 text-xs text-[#41413F]">
+                  <CheckCircle2 className="w-4 h-4 text-[#806430] shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">{safeguard}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Estado Cifrado y Hash */}
-          <div className="p-4 bg-navy-900 text-white rounded-xl space-y-2 border border-slate-800 mt-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-300">
+          <div className="p-4 liquid-glass-dark text-[#F5F2EC] rounded-2xl space-y-2 mt-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#FCFBF9]">
               <span className="flex items-center gap-1.5">
-                <Database className="w-4 h-4 text-blue-400" /> Cifrado en Reposo (AES-256-GCM)
+                <Database className="w-4 h-4 text-[#AB8C52]" /> Cifrado en Reposo (AES-256-GCM)
               </span>
-              <span className="text-[11px] text-emerald-400 font-mono">HABILITADO</span>
+              <span className="text-[11px] text-emerald-300 font-mono">HABILITADO</span>
             </div>
-            <p className="text-[11px] text-slate-300 leading-tight">
+            <p className="text-[11px] text-[#D5D2CA] leading-relaxed">
               Los expedientes y notas confidenciales son protegidos mediante algoritmos de cifrado de grado militar con claves criptográficas rotativas.
             </p>
           </div>
@@ -180,8 +181,8 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
 
       </div>
 
-      {/* Bitácora de Auditoría Inmutable */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Bitácora de Auditoría Inmutable — Liquid Glass */}
+      <div className="liquid-glass rounded-3xl overflow-hidden">
         
         <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50/50">
           <div>
@@ -210,6 +211,9 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
         </div>
 
         {/* Tabla de Registros */}
+        {loading ? (
+          <TableSkeleton rows={5} />
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -263,6 +267,7 @@ export const GovernanceView: React.FC<GovernanceViewProps> = ({ onShowToast }) =
             </tbody>
           </table>
         </div>
+        )}
 
       </div>
 

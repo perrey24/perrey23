@@ -1,8 +1,52 @@
 {
   "cases": [
     {
+      "id": "case-centauros-001",
+      "caseNumber": "11001-31-03-022-2024-00512-00",
+      "title": "Centauros S.A. vs. Consorcio Vías del Llano (Controversia Contractual & Cobro de Facturas Cambiarias)",
+      "legalArea": "civil",
+      "procedureType": "Proceso Declarativo / Cobro Contractual (CGP)",
+      "facts": "Centauros S.A. celebró contrato de suministro y maquinaria pesada con el Consorcio Vías del Llano para obras viales. La contraparte retuvo pagos de 4 actas de obra debidamente suscritas por interventoría por un valor consolidado de $285.000.000 COP, alegando dilaciones climáticas no imputables al contratista.",
+      "claims": "1. Declarar el incumplimiento contractual del Consorcio Vías del Llano. 2. Condenar al pago del saldo insoluto de $285.000.000 COP más indexación e intereses de mora comerciales. 3. Condenar en agencias en derecho y costas procesales.",
+      "plaintiff": {
+        "name": "Centauros S.A.",
+        "idType": "NIT",
+        "idNumber": "900.841.230-1",
+        "role": "Demandante / Sociedad Contratista",
+        "email": "gerencia.juridica@centauros-sa.com.co",
+        "phone": "+57 601 540 2200",
+        "address": "Carrera 9 # 113-52 Oficina 801, Bogotá D.C.",
+        "consent": true,
+        "consentDate": "2024-05-10",
+        "confidential": false
+      },
+      "defendant": {
+        "name": "Consorcio Vías del Llano",
+        "idType": "NIT",
+        "idNumber": "901.320.114-8",
+        "role": "Demandado / Consorcio Constructor",
+        "email": "notificaciones@viasdellano.com.co",
+        "address": "Avenida 40 # 24B-10, Villavicencio, Meta"
+      },
+      "authority": "Juzgado 22 Civil del Circuito de Bogotá D.C.",
+      "status": "en_tramite",
+      "filingDate": "2024-05-10",
+      "assignee": "Dr. Alejandro Restrepo (Docente Supervisor)",
+      "responsibleId": "USR-SUPERVISOR",
+      "supervisorId": "USR-SUPERVISOR",
+      "nextAction": "Descorrer traslado de excepciones de mérito fijadas en lista (Término 5 días Art. 370 CGP)",
+      "deadlineDate": "2026-11-06",
+      "notes": "Vigilancia Judicial Activa (Litiga Engine). Estado N° 142 publicado hoy a las 8:00 AM.",
+      "isProBono": false,
+      "estimatedValue": 285000000,
+      "consent": true,
+      "confidential": false,
+      "createdAt": "2024-05-10T10:00:00Z",
+      "updatedAt": "2026-10-30T08:00:00Z"
+    },
+    {
       "id": "case-col-001",
-      "caseNumber": "RAD-2026-00142",
+      "caseNumber": "11001-31-05-014-2026-00142-00",
       "title": "Demanda Ordinaria Laboral - Indemnización Moratoria Art. 65 CST vs. Logística & Transporte Andino S.A.S.",
       "legalArea": "laboral",
       "procedureType": "Ordinario Laboral de Primera Instancia",
@@ -47,7 +91,7 @@
     },
     {
       "id": "case-col-002",
-      "caseNumber": "TUT-2026-0089",
+      "caseNumber": "76001-40-04-003-2026-00089-00",
       "title": "Acción de Tutela - Protección al Derecho Fundamental a la Salud y Vida Digna vs. Nueva EPS",
       "legalArea": "constitucional",
       "procedureType": "Acción de Tutela (Dec. 2591 de 1991)",
@@ -91,7 +135,7 @@
     },
     {
       "id": "case-col-003",
-      "caseNumber": "RAD-2026-00318",
+      "caseNumber": "05001-33-33-008-2026-00318-00",
       "title": "Medio de Control de Nulidad y Restablecimiento del Derecho vs. Secretaría Distrital de Movilidad",
       "legalArea": "administrativo",
       "procedureType": "Nulidad y Restablecimiento del Derecho (CPACA Ley 1437)",
@@ -135,7 +179,7 @@
     },
     {
       "id": "case-col-004",
-      "caseNumber": "FAM-2026-00054",
+      "caseNumber": "68001-31-10-002-2026-00054-00",
       "title": "Proceso Verbal Sumario de Fijación y Regulación de Cuota Alimentaria y Custodia",
       "legalArea": "familia",
       "procedureType": "Verbal Sumario de Alimentos (CGP Art. 390 / Código de Infancia)",
@@ -179,7 +223,7 @@
     },
     {
       "id": "case-col-005",
-      "caseNumber": "CIV-2026-00411",
+      "caseNumber": "08001-40-03-005-2026-00411-00",
       "title": "Proceso Ejecutivo de Menor Cuantía por Cobro de Facturas y Título Valor Pagaré",
       "legalArea": "civil",
       "procedureType": "Proceso Ejecutivo Singular (CGP Arts. 422 y ss.)",
@@ -312,9 +356,27 @@
   ],
   "actions": [
     {
+      "id": "act-centauros-001",
+      "caseId": "case-centauros-001",
+      "caseNumber": "11001-31-03-022-2024-00512-00",
+      "caseTitle": "Centauros S.A. vs. Consorcio Vías del Llano (Controversia Contractual)",
+      "title": "Descorrer Traslado de Excepciones de Mérito (Art. 370 CGP)",
+      "type": "vencimiento_termino",
+      "date": "2026-11-06",
+      "time": "17:00",
+      "description": "Vencimiento del término de 5 días hábiles fijado en lista por el Juzgado 22 Civil del Circuito para descorrer excepciones de mérito y aportar pruebas.",
+      "isCompleted": false,
+      "proceduralTermType": "termino_procesal",
+      "legalVerificationStatus": "verificado",
+      "legalVerificationNotes": "Fijación en lista efectuada el 30 de octubre de 2026 a las 08:00 AM. Término inicia el 31 de octubre.",
+      "responsible": "Dr. Alejandro Restrepo (Docente Supervisor)",
+      "createdAt": "2026-10-30T08:15:00Z",
+      "updatedAt": "2026-10-30T08:15:00Z"
+    },
+    {
       "id": "act-001",
       "caseId": "case-col-001",
-      "caseNumber": "RAD-2026-00142",
+      "caseNumber": "11001-31-05-014-2026-00142-00",
       "caseTitle": "Demanda Ordinaria Laboral - Indemnización Moratoria Art. 65 CST",
       "title": "Audiencia Art. 77 CPTSS (Conciliación y Fijación del Litigio)",
       "type": "audiencia",
@@ -332,7 +394,7 @@
     {
       "id": "act-002",
       "caseId": "case-col-005",
-      "caseNumber": "CIV-2026-00411",
+      "caseNumber": "08001-40-03-005-2026-00411-00",
       "caseTitle": "Proceso Ejecutivo de Menor Cuantía por Cobro de Facturas y Pagaré",
       "title": "Radicar Memorial de Solicitud de Cautelares Previas",
       "type": "radicacion",
@@ -350,7 +412,7 @@
     {
       "id": "act-003",
       "caseId": "case-col-002",
-      "caseNumber": "TUT-2026-0089",
+      "caseNumber": "76001-40-04-003-2026-00089-00",
       "caseTitle": "Acción de Tutela - Protección al Derecho Fundamental a la Salud",
       "title": "Vencimiento de Término para Fallo de Primera Instancia (Dec. 2591/91)",
       "type": "vencimiento_termino",
@@ -515,7 +577,7 @@
       "email": "coordinacion@demo.local",
       "role": "DIRECTOR",
       "roleName": "Dirección y Coordinación",
-      "passwordHash": "8JZSuSKJYBUecQwjoBDdzQ:uVdqEfgjVdVP9xoNq1TD2QO1wQwtoMSPcnliOnG2EobZjEcGHE_qvhJL1ePPcHxDgS3duhtpX0SP7iwFkYZv4w",
+      "passwordHash": "MR9fnB3by0gEgOmvJ3qKrw:NDnnY-WyIac1e_c8IslUTecNQLvyHmb1ivx4koCSk_SNoZvL91OMqzTLZcN-2bP3IdrWkRkPXNiU17dUxD-kpg",
       "active": true,
       "createdAt": "2026-08-01T08:00:00Z"
     },
@@ -525,7 +587,7 @@
       "email": "supervision@demo.local",
       "role": "SUPERVISOR",
       "roleName": "Docente Supervisor/a",
-      "passwordHash": "8JZSuSKJYBUecQwjoBDdzQ:uVdqEfgjVdVP9xoNq1TD2QO1wQwtoMSPcnliOnG2EobZjEcGHE_qvhJL1ePPcHxDgS3duhtpX0SP7iwFkYZv4w",
+      "passwordHash": "MR9fnB3by0gEgOmvJ3qKrw:NDnnY-WyIac1e_c8IslUTecNQLvyHmb1ivx4koCSk_SNoZvL91OMqzTLZcN-2bP3IdrWkRkPXNiU17dUxD-kpg",
       "active": true,
       "createdAt": "2026-08-01T08:00:00Z"
     },
@@ -535,7 +597,7 @@
       "email": "estudiante@demo.local",
       "role": "STUDENT",
       "roleName": "Estudiante de Consultorio",
-      "passwordHash": "8JZSuSKJYBUecQwjoBDdzQ:uVdqEfgjVdVP9xoNq1TD2QO1wQwtoMSPcnliOnG2EobZjEcGHE_qvhJL1ePPcHxDgS3duhtpX0SP7iwFkYZv4w",
+      "passwordHash": "MR9fnB3by0gEgOmvJ3qKrw:NDnnY-WyIac1e_c8IslUTecNQLvyHmb1ivx4koCSk_SNoZvL91OMqzTLZcN-2bP3IdrWkRkPXNiU17dUxD-kpg",
       "active": true,
       "createdAt": "2026-08-15T09:00:00Z"
     },
@@ -545,7 +607,7 @@
       "email": "recepcion@demo.local",
       "role": "INTAKE",
       "roleName": "Recepción y Admisión",
-      "passwordHash": "8JZSuSKJYBUecQwjoBDdzQ:uVdqEfgjVdVP9xoNq1TD2QO1wQwtoMSPcnliOnG2EobZjEcGHE_qvhJL1ePPcHxDgS3duhtpX0SP7iwFkYZv4w",
+      "passwordHash": "MR9fnB3by0gEgOmvJ3qKrw:NDnnY-WyIac1e_c8IslUTecNQLvyHmb1ivx4koCSk_SNoZvL91OMqzTLZcN-2bP3IdrWkRkPXNiU17dUxD-kpg",
       "active": true,
       "createdAt": "2026-08-15T09:00:00Z"
     }
@@ -654,9 +716,9 @@
       "area": "administrativo",
       "consultedAt": "2026-10-23",
       "note": "Vigente con modificaciones de la Ley 2080 de 2021.",
-      "id": "SRC-9364AAE0",
+      "id": "SRC-95B09F4D",
       "status": "VERIFIED",
-      "verifiedAt": "2026-10-28T18:35:38.203Z",
+      "verifiedAt": "2026-12-01T04:08:32.232Z",
       "verifiedBy": "USR-SUPERVISOR-01"
     }
   ],
@@ -702,5 +764,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-10-28T18:35:38.313Z"
+  "lastUpdated": "2026-12-01T04:08:32.283Z"
 }

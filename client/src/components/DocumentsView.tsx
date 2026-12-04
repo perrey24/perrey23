@@ -14,6 +14,7 @@ import {
   HardDrive
 } from 'lucide-react';
 import { LegalDocumentRecord, LegalCase, DocType, DocReviewStatus } from '../types';
+import { ModalShell, TableSkeleton } from './ui/PremiumPrimitives';
 
 interface DocumentsViewProps {
   documents: LegalDocumentRecord[];
@@ -75,43 +76,43 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
   const totalSizeMB = (documents.reduce((acc, d) => acc + (d.sizeBytes || 0), 0) / (1024 * 1024)).toFixed(2);
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Top Header */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      {/* Top Header — Liquid Glass */}
+      <div className="liquid-glass p-6 rounded-3xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <FolderArchive className="w-5 h-5 text-blue-600" />
-            <h3 className="font-bold text-slate-800 text-base">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <FolderArchive className="w-5 h-5 text-[#806430]" />
+            <h3 className="font-serif text-xl text-[#141413]">
               Archivo Digital y Gestión Documental
             </h3>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EAE6DD] border border-[#D3D3CA] text-[#685A3F] font-semibold micro-label">
               Ley 2213 de 2022
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#636262] mt-1">
             Custodia, cotejo, clasificación y validación de piezas procesales digitales
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hidden sm:flex items-center gap-1.5">
-            <HardDrive className="w-4 h-4 text-slate-400" />
-            <span>Almacenamiento: <strong>{totalSizeMB} MB</strong> ({documents.length} archivos)</span>
+          <div className="text-xs text-[#41413F] bg-[#F5F2EC] px-3.5 py-2 rounded-full border border-[#D3D3CA] hidden sm:flex items-center gap-2">
+            <HardDrive className="w-4 h-4 text-[#806430]" />
+            <span>Almacenamiento: <strong className="text-[#141413]">{totalSizeMB} MB</strong> ({documents.length} archivos)</span>
           </div>
 
           <button
             onClick={onOpenUpload}
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"
+            className="px-4 py-2.5 rounded-full bg-[#141413] hover:bg-[#2B2926] text-[#FCFBF9] text-xs font-semibold flex items-center gap-1.5 transition-colors btn-press"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-[#E8D4AE]" />
             <span>Incorporar Documento</span>
           </button>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
+      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-card flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
@@ -155,12 +156,9 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
       </div>
 
       {/* Documents Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-slate-500 text-xs">
-            <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <p>Cargando piezas documentales...</p>
-          </div>
+          <TableSkeleton rows={5} />
         ) : filteredDocs.length === 0 ? (
           <div className="py-16 text-center text-slate-500 text-xs space-y-2">
             <FileText className="w-10 h-10 text-slate-300 mx-auto" />
@@ -294,27 +292,27 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
       </div>
 
       {/* Modal Confirmación Eliminación */}
-      {docToDelete && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-5 max-w-md w-full space-y-4">
+      <ModalShell isOpen={!!docToDelete} onClose={() => setDocToDelete(null)} maxWidthClass="max-w-md">
+        {docToDelete && (
+          <div className="bg-white rounded-2xl shadow-elevated border border-slate-200 p-6 w-full space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-slate-900">
                   ¿Eliminar pieza documental?
                 </h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Se removerá el archivo <strong>{docToDelete.originalFilename}</strong> del expediente <strong>{docToDelete.caseNumber}</strong>.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button
                 onClick={() => setDocToDelete(null)}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 border border-slate-300 hover:bg-slate-100"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 border border-slate-300 hover:bg-slate-100 btn-press"
               >
                 Cancelar
               </button>
@@ -323,14 +321,14 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                   onDeleteDocument(docToDelete.id);
                   setDocToDelete(null);
                 }}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm btn-press"
               >
                 Eliminar Archivo
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
     </div>
   );

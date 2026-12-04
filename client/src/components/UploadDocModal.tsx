@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Upload, FileText, AlertCircle } from 'lucide-react';
 import { LegalCase, DocType, DocReviewStatus } from '../types';
 import { api } from '../services/api';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface UploadDocModalProps {
   isOpen: boolean;
@@ -83,8 +84,8 @@ export const UploadDocModal: React.FC<UploadDocModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+    <ModalShell isOpen={isOpen} onClose={onClose} maxWidthClass="max-w-lg">
+      <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full max-h-[90vh] flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
@@ -228,6 +229,6 @@ export const UploadDocModal: React.FC<UploadDocModalProps> = ({
         </form>
 
       </div>
-    </div>
+    </ModalShell>
   );
 };

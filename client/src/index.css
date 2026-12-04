@@ -2,36 +2,390 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 150ms;
+  --duration-ui: 220ms;
+  --duration-modal: 260ms;
+}
+
 html {
   scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+/* Core Keyframes (Compositor-only: transform & opacity) */
+@keyframes ui-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ui-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ui-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ui-bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes pulse-glow {
   0%, 100% {
-    opacity: 0.6;
+    opacity: 0.55;
     transform: scale(1);
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.85;
     transform: scale(1.03);
   }
 }
 
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+/* Reusable Motion Utilities */
+.animate-view-enter {
+  animation: ui-view-enter 220ms var(--ease-out) both;
+}
+
+.animate-modal-enter {
+  animation: ui-modal-enter 240ms var(--ease-out) both;
+}
+
+.animate-backdrop-enter {
+  animation: ui-backdrop-enter 180ms var(--ease-out) both;
+}
+
+.animate-toast-enter {
+  animation: ui-toast-enter 240ms var(--ease-out) both;
+}
+
+.animate-toast-progress {
+  transform-origin: left center;
+  animation: ui-toast-progress 4s linear forwards;
+}
+
+.animate-stagger-item {
+  animation: ui-fade-up 280ms var(--ease-out) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: ui-bar-grow 520ms var(--ease-out) both;
+  animation-delay: var(--bar-delay, 80ms);
+}
+
+.animate-bar-rise {
+  transform-origin: bottom center;
+  animation: ui-bar-rise 480ms var(--ease-out) both;
+  animation-delay: var(--bar-delay, 60ms);
 }
 
 .animate-pulse-glow {
   animation: pulse-glow 6s ease-in-out infinite;
 }
 
-.animate-float-slow {
-  animation: float-slow 4s ease-in-out infinite;
+/* Skeleton Shimmer */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #dfdcd4;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(252, 251, 249, 0.72), transparent);
+  animation: shimmer-sweep 1.35s var(--ease-in-out) infinite;
+}
+
+/* Interactive Press & Hover Feedback */
+.btn-press {
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, box-shadow 180ms var(--ease-out), color 160ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.card-interactive {
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -10px rgba(20, 20, 19, 0.12), 0 2px 8px -2px rgba(171, 140, 82, 0.14);
+  }
+}
+
+/* Tab Content Crossfade */
+.tab-panel-enter {
+  animation: ui-view-enter 200ms var(--ease-out) both;
+}
+
+/* Drawer / Mobile Sheet Curve */
+.drawer-panel {
+  transition: transform 320ms var(--ease-drawer), opacity 220ms var(--ease-out);
+}
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial Optical Typography & Clip-Path Reveal (Emil + Apple Design) */
+.font-display-serif {
+  font-family: "Crimson Text", "Baskervville", Georgia, serif;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+
+.micro-label {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reveal-image {
+  clip-path: inset(0 0 8% 0);
+  opacity: 0;
+  transform: scale(1.02);
+  transition: clip-path 680ms var(--ease-out), opacity 520ms var(--ease-out), transform 780ms var(--ease-out);
+}
+
+.reveal-image.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Apple-Grade Liquid Glass & Hardgraft Atelier Surfaces */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(252, 251, 249, 0.64) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 32px -14px rgba(20, 20, 19, 0.12),
+    0 2px 6px -1px rgba(20, 20, 19, 0.04);
+}
+
+.liquid-glass-warm {
+  background: linear-gradient(
+    150deg,
+    rgba(245, 242, 236, 0.76) 0%,
+    rgba(234, 230, 221, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(211, 211, 202, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 10px 26px -14px rgba(20, 20, 19, 0.1);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 27, 25, 0.88) 0%,
+    rgba(20, 20, 19, 0.82) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 52px -18px rgba(10, 10, 9, 0.45);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(211, 211, 202, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Harmonize internal ecosystem views on the warm stone atelier canvas */
+.ecosystem-main h1,
+.ecosystem-main h2,
+.ecosystem-main h3 {
+  letter-spacing: -0.015em;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-warm,
+  .liquid-glass-pill {
+    background: #fcfbf9;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: #d3d3ca;
+  }
+
+  .liquid-glass-dark {
+    background: #141413;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: #2f2d29;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .liquid-glass,
+  .liquid-glass-warm {
+    background: #ffffff;
+    border-color: #141413;
+  }
+  .liquid-glass-dark {
+    background: #000000;
+    border-color: #fcfbf9;
+  }
+}
+
+/* Respect Reduced Motion: gentler opacity-only transitions, no spatial movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-view-enter,
+  .animate-modal-enter,
+  .animate-toast-enter,
+  .animate-stagger-item,
+  .tab-panel-enter {
+    animation: ui-backdrop-enter 160ms ease both;
+  }
+
+  .animate-bar-grow,
+  .animate-bar-rise,
+  .animate-pulse-glow {
+    animation: none;
+  }
+
+  .reveal-on-scroll {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
+  .reveal-image {
+    clip-path: none;
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
+  .card-interactive:hover,
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 /* Print styles for legal documents export */

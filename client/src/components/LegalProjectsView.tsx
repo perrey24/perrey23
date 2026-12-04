@@ -24,6 +24,7 @@ import {
   DollarSign
 } from 'lucide-react';
 import { LegalCase, LegalAction, User as AppUser } from '../types';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface LegalProjectsViewProps {
   cases: LegalCase[];
@@ -180,23 +181,23 @@ export const LegalProjectsView: React.FC<LegalProjectsViewProps> = ({
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Cabecera del Módulo LemonSuite */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      {/* Cabecera del Módulo LemonSuite — Liquid Glass */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 liquid-glass p-6 rounded-3xl">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <div className="p-2 rounded-xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
-              <Briefcase className="w-5 h-5" />
+          <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
+            <div className="p-2.5 rounded-full bg-[#141413] text-[#E8D4AE]">
+              <Briefcase className="w-4 h-4" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800">
+            <h1 className="font-serif text-xl sm:text-2xl text-[#141413]">
               Gestión de Proyectos y Tareas Legales
             </h1>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">
+            <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#AB8C52]/15 text-[#685A3F] font-semibold border border-[#AB8C52]/35 micro-label">
               LemonSuite Pattern
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#636262] mt-0.5">
             Administración ágil de asuntos por fases procesales, tablero Kanban interactivo y control de horas de trabajo legal.
           </p>
         </div>
@@ -204,59 +205,59 @@ export const LegalProjectsView: React.FC<LegalProjectsViewProps> = ({
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => onOpenNewAction(selectedCaseId !== 'all' ? selectedCaseId : undefined)}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm shadow-blue-500/30 flex items-center gap-1.5 transition-all"
+            className="px-4 py-2.5 bg-[#141413] hover:bg-[#2B2926] text-[#FCFBF9] font-semibold text-xs rounded-full flex items-center gap-1.5 transition-colors btn-press"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-[#E8D4AE]" />
             <span>Nueva Tarea Procesal</span>
           </button>
         </div>
       </div>
 
-      {/* Tarjetas de Métricas de Productividad LemonSuite */}
+      {/* Tarjetas de Métricas de Productividad LemonSuite — Liquid Glass */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div className="liquid-glass p-5 rounded-2xl card-interactive">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-500">Asuntos / Casos</span>
-            <Building2 className="w-4 h-4 text-blue-600" />
+            <span className="text-[10px] font-semibold micro-label text-[#636262]">Asuntos / Casos</span>
+            <Building2 className="w-4 h-4 text-[#806430]" />
           </div>
-          <div className="text-2xl font-extrabold text-slate-800 font-mono">
+          <div className="font-display-serif text-3xl text-[#141413] tabular-nums">
             {cases.length}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Expedientes activos gestionados</p>
+          <p className="text-[11px] text-[#636262] mt-1">Expedientes activos gestionados</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div className="liquid-glass p-5 rounded-2xl card-interactive">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-500">Tareas en Curso</span>
-            <Kanban className="w-4 h-4 text-purple-600" />
+            <span className="text-[10px] font-semibold micro-label text-[#636262]">Tareas en Curso</span>
+            <Kanban className="w-4 h-4 text-[#806430]" />
           </div>
-          <div className="text-2xl font-extrabold text-purple-700 font-mono">
+          <div className="font-display-serif text-3xl text-[#806430] tabular-nums">
             {inProgressTasks}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">En redacción o revisión docente</p>
+          <p className="text-[11px] text-[#636262] mt-1">En redacción o revisión docente</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div className="liquid-glass p-5 rounded-2xl card-interactive">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-500">Horas Invertidas</span>
-            <Timer className="w-4 h-4 text-emerald-600" />
+            <span className="text-[10px] font-semibold micro-label text-[#636262]">Horas Invertidas</span>
+            <Timer className="w-4 h-4 text-emerald-700" />
           </div>
-          <div className="text-2xl font-extrabold text-emerald-700 font-mono">
-            {totalLoggedHours}h <span className="text-xs font-normal text-slate-400">/ {totalEstimatedHours}h est.</span>
+          <div className="font-display-serif text-3xl text-emerald-800 tabular-nums">
+            {totalLoggedHours}h <span className="text-xs font-editorial font-normal text-[#636262]">/ {totalEstimatedHours}h est.</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Time tracking legal registrado</p>
+          <p className="text-[11px] text-[#636262] mt-1">Time tracking legal registrado</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div className="liquid-glass p-5 rounded-2xl card-interactive">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-500">Tasa de Avance</span>
-            <TrendingUp className="w-4 h-4 text-blue-600" />
+            <span className="text-[10px] font-semibold micro-label text-[#636262]">Tasa de Avance</span>
+            <TrendingUp className="w-4 h-4 text-[#806430]" />
           </div>
-          <div className="text-2xl font-extrabold text-blue-700 font-mono">
+          <div className="font-display-serif text-3xl text-[#141413] tabular-nums">
             {totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0}%
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">{completedTasks} de {totalTasks} tareas cumplidas</p>
+          <p className="text-[11px] text-[#636262] mt-1">{completedTasks} de {totalTasks} tareas cumplidas</p>
         </div>
 
       </div>
@@ -359,6 +360,7 @@ export const LegalProjectsView: React.FC<LegalProjectsViewProps> = ({
       </div>
 
       {/* CONTENIDO PRINCIPAL SEGÚN PESTAÑA */}
+      <div key={activeTab} className="tab-panel-enter">
       {activeTab === 'kanban' && (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4 overflow-x-auto pb-4">
           {columns.map(col => {
@@ -619,11 +621,16 @@ export const LegalProjectsView: React.FC<LegalProjectsViewProps> = ({
           </div>
         </div>
       )}
+      </div>
 
       {/* Modal para Registrar Horas de Trabajo */}
-      {isTimeModalOpen && selectedTaskForTime && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in">
+      <ModalShell
+        isOpen={isTimeModalOpen && !!selectedTaskForTime}
+        onClose={() => setIsTimeModalOpen(false)}
+        maxWidthClass="max-w-md"
+      >
+        {selectedTaskForTime && (
+          <div className="bg-white rounded-2xl w-full p-6 shadow-elevated border border-slate-200/90">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center gap-2">
                 <Timer className="w-5 h-5 text-blue-600" />
@@ -681,15 +688,15 @@ export const LegalProjectsView: React.FC<LegalProjectsViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-md shadow-blue-500/20"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-md shadow-blue-500/20 btn-press"
                 >
                   Guardar Horas
                 </button>
               </div>
             </form>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
     </div>
   );

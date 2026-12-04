@@ -13,6 +13,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { DashboardMetrics, LegalCase } from '../types';
+import { DashboardSkeleton } from './ui/PremiumPrimitives';
 
 interface AnalyticsViewProps {
   metrics: DashboardMetrics | null;
@@ -26,12 +27,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   loading
 }) => {
   if (loading || !metrics) {
-    return (
-      <div className="p-12 text-center text-slate-500 text-xs">
-        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-        <p>Cargando analítica jurídica...</p>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   // Cálculos estadísticos derivados de datos reales
@@ -56,89 +52,89 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Header */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      {/* Header — Liquid Glass */}
+      <div className="liquid-glass p-6 rounded-3xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-600" />
-            <h3 className="font-bold text-slate-800 text-base">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <BarChart3 className="w-5 h-5 text-[#806430]" />
+            <h3 className="font-serif text-xl text-[#141413]">
               Analítica de Operaciones y Carga Jurídica
             </h3>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EAE6DD] border border-[#D3D3CA] text-[#685A3F] font-semibold micro-label">
               Métricas Operativas
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#636262] mt-1">
             Indicadores de gestión derivados exclusivamente de los registros almacenados en el despacho
           </p>
         </div>
 
         <button
           onClick={() => window.print()}
-          className="px-3.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 no-print"
+          className="px-4 py-2 rounded-full border border-[#D3D3CA] bg-[#FCFBF9] hover:border-[#AB8C52] text-[#141413] text-xs font-semibold flex items-center gap-1.5 no-print btn-press"
         >
-          <Printer className="w-3.5 h-3.5" />
+          <Printer className="w-3.5 h-3.5 text-[#806430]" />
           <span>Imprimir Informe</span>
         </button>
       </div>
 
-      {/* Disclaimers de Rigor Estadístico */}
-      <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl text-blue-900 text-xs flex items-start gap-2.5">
-        <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+      {/* Disclaimers de Rigor Estadístico — Liquid Glass Warm */}
+      <div className="p-4 liquid-glass-warm rounded-2xl text-[#41413F] text-xs flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#806430] shrink-0 mt-0.5" />
         <div>
-          <strong className="block font-bold">Aviso sobre el origen de las métricas</strong>
+          <strong className="block font-semibold text-[#141413]">Aviso sobre el origen de las métricas</strong>
           <span>
             Las estadísticas corresponden a la carga de trabajo de este consultorio o despacho. No representan datos agregados del Consejo Superior de la Judicatura ni del sistema judicial nacional colombiano.
           </span>
         </div>
       </div>
 
-      {/* 4 KPIs Clave */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-xs font-semibold uppercase text-slate-500">Tasa de Resolución</span>
+      {/* 4 KPIs Clave — Liquid Glass */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="liquid-glass p-6 rounded-2xl card-interactive space-y-2">
+          <span className="text-[10px] font-semibold micro-label text-[#636262]">Tasa de Resolución</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-blue-700">{resolutionRate}%</span>
-            <span className="text-xs text-slate-500">cerrados vs total</span>
+            <span className="font-display-serif text-4xl font-normal text-[#141413] tabular-nums">{resolutionRate}%</span>
+            <span className="text-xs text-[#636262]">cerrados vs total</span>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#636262] leading-relaxed">
             {metrics.closedCases} de {metrics.totalCases} expedientes archivados con decisión de fondo.
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-xs font-semibold uppercase text-slate-500">Efectividad en Términos</span>
+        <div className="liquid-glass p-6 rounded-2xl card-interactive space-y-2">
+          <span className="text-[10px] font-semibold micro-label text-[#636262]">Efectividad en Términos</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-emerald-600">{actionCompletionRate}%</span>
-            <span className="text-xs text-slate-500">cumplidas</span>
+            <span className="font-display-serif text-4xl font-normal text-emerald-800 tabular-nums">{actionCompletionRate}%</span>
+            <span className="text-xs text-[#636262]">cumplidas</span>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#636262] leading-relaxed">
             {metrics.completedActionsCount} actuaciones evacuadas exitosamente en término.
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-xs font-semibold uppercase text-slate-500">Cuantía Estimada en Litigio</span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-extrabold text-slate-800">
+        <div className="liquid-glass p-6 rounded-2xl card-interactive space-y-2">
+          <span className="text-[10px] font-semibold micro-label text-[#636262]">Cuantía Estimada en Litigio</span>
+          <div className="flex items-baseline gap-1.5">
+            <span className="font-display-serif text-3xl font-normal text-[#806430] tabular-nums">
               ${(totalEstimatedValue / 1e6).toFixed(1)}M
             </span>
-            <span className="text-xs text-slate-500">COP</span>
+            <span className="text-xs text-[#636262]">COP</span>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#636262] leading-relaxed">
             Valor de pretensiones patrimoniales reclamadas o defendidas.
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <span className="text-xs font-semibold uppercase text-slate-500">Atención Pro-Bono</span>
+        <div className="liquid-glass p-6 rounded-2xl card-interactive space-y-2">
+          <span className="text-[10px] font-semibold micro-label text-[#636262]">Atención Pro-Bono</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-purple-700">{proBonoCount}</span>
-            <span className="text-xs text-slate-500">expedientes</span>
+            <span className="font-display-serif text-4xl font-normal text-[#141413] tabular-nums">{proBonoCount}</span>
+            <span className="text-xs text-[#636262]">expedientes</span>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#636262] leading-relaxed">
             Casos de consultorio jurídico o causas de interés público sin honorarios.
           </p>
         </div>
@@ -148,13 +144,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Distribución por Rama */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-              <Scale className="w-4 h-4 text-blue-600" />
+        <div className="liquid-glass p-6 rounded-3xl space-y-4">
+          <div className="flex items-center justify-between border-b border-[#D3D3CA]/80 pb-3.5">
+            <h4 className="font-serif text-lg text-[#141413] flex items-center gap-2">
+              <Scale className="w-4 h-4 text-[#806430]" />
               Distribución por Especialidad Jurídica
             </h4>
-            <span className="text-xs text-slate-500">Porcentaje de Expedientes</span>
+            <span className="text-xs text-[#636262]">Porcentaje de Expedientes</span>
           </div>
 
           <div className="space-y-3">

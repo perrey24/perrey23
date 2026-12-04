@@ -3,7 +3,8 @@
 ' Ejecuta el Supervisor Daemon de forma 100% oculta en segundo plano
 ' =====================================================================
 Set WshShell = CreateObject("WScript.Shell")
-rootDir = "C:\Users\REINALDO\Desktop\05_Instaladores_y_Software\lexflow-colombia"
+Set FileSystem = CreateObject("Scripting.FileSystemObject")
+rootDir = FileSystem.GetParentFolderName(WScript.ScriptFullName)
 
 WshShell.CurrentDirectory = rootDir
-WshShell.Run "C:\PROGRA~1\nodejs\node.exe daemon.js", 0, False
+WshShell.Run """" & WshShell.ExpandEnvironmentStrings("%ProgramFiles%") & "\nodejs\node.exe"" daemon.js", 0, False

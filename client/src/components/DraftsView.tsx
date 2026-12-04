@@ -316,50 +316,50 @@ ${documentBody.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br/>')}</p>`).joi
   const estimatedPages = Math.max(1, Math.ceil(wordCount / 350));
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-5">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Selector de Modo Superior */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      {/* Selector de Modo Superior — Liquid Glass */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 liquid-glass p-6 rounded-3xl">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <div className="p-2 rounded-xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
-              <FileText className="w-5 h-5" />
+          <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
+            <div className="p-2.5 rounded-full bg-[#141413] text-[#E8D4AE]">
+              <FileText className="w-4 h-4" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800">
+            <h1 className="font-serif text-xl sm:text-2xl text-[#141413]">
               Generador y Editor Legal Tipo Word
             </h1>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold border border-blue-300">
+            <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#AB8C52]/15 text-[#685A3F] font-semibold border border-[#AB8C52]/35 micro-label">
               Sin Límites de Redacción
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#636262]">
             Redacte memoriales, tutelas y recursos en un lienzo con la estética y herramientas de Microsoft Word, adaptado al derecho procesal colombiano.
           </p>
         </div>
 
         {/* Toggle de Modos */}
         <div className="flex items-center gap-2">
-          <div className="bg-slate-100 p-1 rounded-xl flex items-center gap-1">
+          <div className="bg-[#EAE6DD]/85 p-1 rounded-full border border-[#D3D3CA] flex items-center gap-1">
             <button
               onClick={() => setActiveTab('word_canvas')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors btn-press ${
                 activeTab === 'word_canvas' 
-                  ? 'bg-white text-blue-600 shadow-sm' 
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#141413] text-[#FCFBF9]' 
+                  : 'text-[#41413F] hover:text-[#141413]'
               }`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-3.5 h-3.5" />
               <span>Lienzo Hoja Word</span>
             </button>
             <button
               onClick={() => setActiveTab('structured_wizard')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors btn-press ${
                 activeTab === 'structured_wizard' 
-                  ? 'bg-white text-blue-600 shadow-sm' 
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#141413] text-[#FCFBF9]' 
+                  : 'text-[#41413F] hover:text-[#141413]'
               }`}
             >
-              <Sliders className="w-4 h-4" />
+              <Sliders className="w-3.5 h-3.5" />
               <span>Asistente Guiado</span>
             </button>
           </div>
@@ -368,10 +368,10 @@ ${documentBody.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br/>')}</p>`).joi
 
       {/* CONTENIDO MODO 1: HOJA DE DOCUMENTO WORD PROFESIONAL */}
       {activeTab === 'word_canvas' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           
-          {/* BARRA DE HERRAMIENTAS WORD (RIBBON TOOLBAR) */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-md p-3 sticky top-16 z-30 space-y-2.5">
+          {/* BARRA DE HERRAMIENTAS WORD (RIBBON TOOLBAR) — LIQUID GLASS */}
+          <div className="liquid-glass rounded-2xl p-3.5 sticky top-[72px] z-30 space-y-2.5">
             
             {/* Fila 1: Tipografía, Formato, Alineación e Interlineado */}
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs pb-2 border-b border-slate-100">

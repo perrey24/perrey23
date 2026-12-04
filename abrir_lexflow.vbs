@@ -5,10 +5,11 @@
 ' =====================================================================
 Option Explicit
 
-Dim WshShell, rootDir, isRunning, http, i, maxAttempts, url, healthUrl
+Dim WshShell, FileSystem, rootDir, isRunning, http, i, maxAttempts, url, healthUrl
 
 Set WshShell = CreateObject("WScript.Shell")
-rootDir = "C:\Users\REINALDO\Desktop\05_Instaladores_y_Software\lexflow-colombia"
+Set FileSystem = CreateObject("Scripting.FileSystemObject")
+rootDir = FileSystem.GetParentFolderName(WScript.ScriptFullName)
 url = "http://localhost:3001"
 healthUrl = "http://127.0.0.1:3001/api/health"
 

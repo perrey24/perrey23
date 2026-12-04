@@ -20,6 +20,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { api } from '../services/api';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -165,33 +166,31 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0D111C] text-slate-100 rounded-3xl shadow-2xl border border-slate-800/90 max-w-xl w-full p-7 animate-in fade-in zoom-in-95 overflow-hidden relative">
-        
-        {/* Glow de fondo decorativo estilo Apple Pro */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-blue-600/20 blur-3xl rounded-full pointer-events-none" />
+    <ModalShell isOpen={isOpen} onClose={onClose} maxWidthClass="max-w-xl">
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl w-full p-7 overflow-hidden relative">
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-36 bg-[#AB8C52]/18 blur-3xl rounded-full pointer-events-none" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800/80 relative z-10">
+        <div className="flex items-center justify-between pb-4 border-b border-white/[0.1] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 border border-blue-400/30">
-              <Lock className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] flex items-center justify-center border border-[#AB8C52]/40">
+              <Lock className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
+              <h3 className="font-serif text-xl text-[#FCFBF9] flex items-center gap-2">
                 Acceso Seguro a GlobalLegal CO
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] border border-[#AB8C52]/40">
                   RBAC
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#B0A38B]">
                 Identificación de usuario y contraseña obligatoria
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors"
+            className="p-1.5 text-[#B0A38B] hover:text-[#FCFBF9] rounded-full hover:bg-white/10 transition-colors btn-press"
           >
             <X className="w-5 h-5" />
           </button>
@@ -199,16 +198,18 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
         {/* Estado actual de la sesión (si existe) */}
         {currentUser && (
-          <div className="my-4 p-3.5 bg-slate-900/80 rounded-2xl border border-slate-800 flex items-center justify-between">
+          <div className="my-4 p-4 bg-white/[0.05] rounded-2xl border border-white/[0.1] flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-slate-400 font-medium">Sesión activa actualmente:</p>
-              <p className="text-sm font-bold text-white">{currentUser.name}</p>
-              <p className="text-xs text-blue-400 font-medium">{currentUser.email} · {currentUser.roleName || currentUser.role}</p>
+              <p className="text-[11px] text-[#B0A38B] font-medium">Sesión activa actualmente:</p>
+              <p className="font-serif text-base text-[#FCFBF9]">{currentUser.name}</p>
+              <p className="text-xs text-[#E8D4AE] font-medium">
+                {currentUser.email} · {currentUser.roleName || currentUser.role}
+              </p>
             </div>
             <button
               onClick={handleLogout}
               disabled={loading}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-300 bg-rose-950/40 hover:bg-rose-900/50 border border-rose-800/50 transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-rose-200 bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/30 transition-colors btn-press"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Cerrar Sesión</span>
@@ -217,16 +218,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         )}
 
         {/* Selección de Cuenta o Perfil */}
-        <div className="space-y-3 mt-4">
+        <div className="space-y-3 mt-5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            <h4 className="text-[11px] font-semibold text-[#D5D2CA] micro-label">
               1. Seleccione Perfil o Ingrese su Correo
             </h4>
-            <span className="text-[11px] text-blue-400 font-mono">Clave demo: Demo123!</span>
+            <span className="text-[11px] text-[#E8D4AE] font-mono">Clave demo: Demo123!</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            {DEMO_ACCOUNTS.map(acc => {
+            {DEMO_ACCOUNTS.map((acc) => {
               const Icon = acc.icon;
               const isSelected = email === acc.email;
               return (
@@ -235,29 +236,24 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   key={acc.email}
                   disabled={loading}
                   onClick={() => handleSelectAccount(acc)}
-                  className={`p-2.5 rounded-2xl border text-left transition-all relative flex flex-col justify-between ${
+                  className={`p-3 rounded-2xl border text-left transition-colors relative flex flex-col justify-between btn-press ${
                     isSelected
-                      ? 'border-blue-500 bg-blue-950/40 ring-1 ring-blue-500 shadow-md shadow-blue-500/10'
-                      : 'border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-800/60'
+                      ? 'border-[#AB8C52] bg-[#AB8C52]/15 ring-1 ring-[#AB8C52]/50'
+                      : 'border-white/[0.1] bg-white/[0.04] hover:border-white/[0.22] hover:bg-white/[0.07]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center gap-1.5">
-                      <div className={`p-1 rounded-lg ${
-                        acc.color === 'purple' ? 'bg-purple-950 text-purple-400 border border-purple-800/50' :
-                        acc.color === 'blue' ? 'bg-blue-950 text-blue-400 border border-blue-800/50' :
-                        acc.color === 'emerald' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/50' :
-                        'bg-amber-950 text-amber-400 border border-amber-800/50'
-                      }`}>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="p-1.5 rounded-full bg-[#141413] text-[#E8D4AE] border border-[#AB8C52]/35 shrink-0">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <span className="font-bold text-[11px] text-white truncate">{acc.roleLabel}</span>
+                      <span className="font-semibold text-[11px] text-[#FCFBF9] truncate">
+                        {acc.roleLabel}
+                      </span>
                     </div>
-                    {isSelected && (
-                      <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                    )}
+                    {isSelected && <span className="w-2 h-2 rounded-full bg-[#AB8C52] shrink-0" />}
                   </div>
-                  <p className="text-xs font-semibold text-slate-200 truncate">{acc.name}</p>
+                  <p className="text-xs font-medium text-[#D5D2CA] truncate">{acc.name}</p>
                 </button>
               );
             })}
@@ -265,13 +261,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         </div>
 
         {/* Formulario de Autenticación con Contraseña Obligatoria */}
-        <form onSubmit={handleLoginSubmit} className="mt-5 space-y-3.5">
+        <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-[#D5D2CA] mb-1.5">
               Correo Electrónico Institucional
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+              <Mail className="w-4 h-4 absolute left-3.5 top-3 text-[#B0A38B]" />
               <input
                 type="email"
                 required
@@ -281,22 +277,20 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   setErrorMessage(null);
                 }}
                 placeholder="ejemplo@demo.local o usuario institucional"
-                className="w-full pl-10 pr-3.5 py-2.5 text-xs bg-slate-900/90 text-white border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full pl-10 pr-3.5 py-2.5 text-xs bg-[#141413]/85 text-[#FCFBF9] border border-white/[0.14] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#AB8C52] focus:border-transparent transition-colors"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-slate-300">
+              <label className="block text-xs font-medium text-[#D5D2CA]">
                 Contraseña de Acceso <span className="text-rose-400">*</span>
               </label>
-              <span className="text-[11px] text-slate-400">
-                Requerida para autorizar ingreso
-              </span>
+              <span className="text-[11px] text-[#B0A38B]">Requerida para autorizar ingreso</span>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+              <Lock className="w-4 h-4 absolute left-3.5 top-3 text-[#B0A38B]" />
               <input
                 ref={passwordInputRef}
                 type={showPassword ? 'text' : 'password'}
@@ -307,12 +301,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                   setErrorMessage(null);
                 }}
                 placeholder="Introduzca su contraseña..."
-                className="w-full pl-10 pr-10 py-2.5 text-xs bg-slate-900/90 text-white border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full pl-10 pr-10 py-2.5 text-xs bg-[#141413]/85 text-[#FCFBF9] border border-white/[0.14] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#AB8C52] focus:border-transparent transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-200 transition-colors"
+                className="absolute right-3 top-2.5 text-[#B0A38B] hover:text-[#FCFBF9] transition-colors"
                 title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -320,9 +314,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             </div>
           </div>
 
-          {/* Mensaje de error visible si la contraseña no fue ingresada o es incorrecta */}
+          {/* Mensaje de error visible */}
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2 animate-in fade-in">
+            <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2 animate-view-enter">
               <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{errorMessage}</span>
             </div>
@@ -332,23 +326,24 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <button
               type="submit"
               disabled={loading || !password || !email}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-40 disabled:hover:scale-100 disabled:shadow-none transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-5 rounded-full bg-[#AB8C52] hover:bg-[#C2A267] text-[#141413] font-bold text-xs tracking-wider uppercase disabled:opacity-40 transition-colors flex items-center justify-center gap-2 btn-press"
             >
-              <span>{loading ? 'Verificando Credenciales...' : 'Validar Contraseña e Ingresar'}</span>
+              <span>
+                {loading ? 'Verificando Credenciales...' : 'Validar Contraseña e Ingresar'}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </form>
 
-        <div className="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
+        <div className="mt-5 pt-3.5 border-t border-white/[0.1] text-[11px] text-[#B0A38B] flex items-center justify-between">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#AB8C52]" />
             Cifrado con Scrypt / AES-256
           </span>
           <span>Ley 1581 de 2012 & 2113 de 2021</span>
         </div>
-
       </div>
-    </div>
+    </ModalShell>
   );
 };

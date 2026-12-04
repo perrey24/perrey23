@@ -124,7 +124,7 @@ export const INITIAL_JUDICIAL_STATES: JudicialStateItem[] = [
 ];
 
 export const PORTFOLIOS = [
-  { id: 'centauros', name: 'Centauros S.A.', nit: 'NIT 900.841.230-1', role: 'Litigio Corporativo & Vigilancia', activeCount: 6 },
+  { id: 'centauros', name: 'Perfil Corporativo', nit: 'NIT 900.841.230-1', role: 'Litigio Corporativo & Vigilancia', activeCount: 6 },
   { id: 'consultorio', name: 'Consultorio Jurídico Universidad', nit: 'Ley 2113 de 2021', role: 'Atención a Usuarios & Práctica', activeCount: 12 },
   { id: 'general', name: 'Todos los Portafolios', nit: 'Consolidado', role: 'Supervisión General', activeCount: 18 }
 ];

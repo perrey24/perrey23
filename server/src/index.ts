@@ -182,11 +182,12 @@ app.post('/api/auth/login', async (req: Request, res: Response) => {
     }
 
     const { email, password } = req.body;
-    if (!email || !password) {
+    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    if (!normalizedEmail || typeof password !== 'string' || !password) {
       return res.status(400).json({ error: 'Correo y contraseña son requeridos.' });
     }
 
-    const user = store.getUserByEmail(email);
+    const user = store.getUserByEmail(normalizedEmail);
     if (!user || !user.passwordHash || !(await verifyPassword(password, user.passwordHash))) {
       recordFailedAttempt(ip);
       return res.status(401).json({ error: 'Credenciales inválidas.' });
@@ -196,7 +197,7 @@ app.post('/api/auth/login', async (req: Request, res: Response) => {
     const { token, csrf } = createSession(user);
     store.addAuditEntry(user.id, user.name, user.role, 'LOGIN', 'session', token.slice(0, 8));
 
-    const isSecure = !DEMO_MODE ? '; Secure' : '';
+    const isSecure = req.secure ? '; Secure' : '';
     res.setHeader('Set-Cookie', `cj_session=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${isSecure}`);
     
     const { passwordHash, ...safeUser } = user;
@@ -476,6 +477,15 @@ app.get('/api/actions', (req: Request, res: Response) => {
     res.json(actions);
   } catch (error: any) {
     res.status(500).json({ error: 'Error al obtener actuaciones', detail: error.message });
+  }
+});
+
+app.get('/api/calendar/petition-reminders', (req: Request, res: Response) => {
+  try {
+    const ctx = getAuthContext(req);
+    res.json(store.getPetitionDeadlineReminders(ctx?.user));
+  } catch (error: any) {
+    res.status(500).json({ error: 'Error al calcular vencimientos de derechos de petición', detail: error.message });
   }
 });
 

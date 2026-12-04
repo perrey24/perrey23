@@ -86,6 +86,23 @@ export type LegalVerificationStatus = 'verificado' | 'pendiente_verificacion';
 
 export type ActionUrgency = 'vencido' | 'hoy' | 'critico' | 'proximo' | 'a_tiempo' | 'cumplido';
 
+export interface PetitionDeadlineReminder {
+  id: string;
+  sourceActionId: string;
+  caseId: string;
+  caseNumber: string;
+  caseTitle: string;
+  title: string;
+  date: string;
+  businessDays: 10 | 15 | 30;
+  legalBasis: string;
+  status: 'pending' | 'answered_on_time' | 'answered_late';
+  responseDate?: string;
+  responseTitle?: string;
+  daysDiff: number;
+  urgency: ActionUrgency;
+}
+
 export interface LegalAction {
   id: string;
   caseId: string;

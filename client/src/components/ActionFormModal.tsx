@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Save, Clock, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { LegalAction, LegalCase, ActionType, ProceduralTermType, LegalVerificationStatus } from '../types';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface ActionFormModalProps {
   isOpen: boolean;
@@ -86,8 +87,8 @@ export const ActionFormModal: React.FC<ActionFormModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+    <ModalShell isOpen={isOpen} onClose={onClose} maxWidthClass="max-w-xl">
+      <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full max-h-[90vh] flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
@@ -281,6 +282,6 @@ export const ActionFormModal: React.FC<ActionFormModalProps> = ({
         </form>
 
       </div>
-    </div>
+    </ModalShell>
   );
 };

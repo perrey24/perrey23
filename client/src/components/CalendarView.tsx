@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Calendar as CalendarIcon, 
   Clock, 
@@ -16,10 +16,16 @@ import {
   Trash2,
   Edit3
 } from 'lucide-react';
-import { LegalAction, LegalCase } from '../types';
+import { LegalAction, LegalCase, PetitionDeadlineReminder } from '../types';
+import { CardsSkeleton } from './ui/PremiumPrimitives';
+
+function formatDateKey(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
 
 interface CalendarViewProps {
   actions: LegalAction[];
+  petitionReminders: PetitionDeadlineReminder[];
   cases: LegalCase[];
   loading: boolean;
   onOpenNewAction: () => void;
@@ -31,6 +37,7 @@ interface CalendarViewProps {
 
 export const CalendarView: React.FC<CalendarViewProps> = ({
   actions,
+  petitionReminders,
   cases,
   loading,
   onOpenNewAction,
@@ -43,9 +50,31 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const [filterType, setFilterType] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'completed'>('pending');
   const [showLegalGuide, setShowLegalGuide] = useState(false);
+  const [followingCurrentMonth, setFollowingCurrentMonth] = useState(true);
+  const [todayDateKey, setTodayDateKey] = useState(() => formatDateKey(new Date()));
 
-  // Fecha base para el calendario mensual (Octubre 2026)
-  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 9, 1)); // 0 = Ene, 9 = Oct
+  const [currentMonth, setCurrentMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [selectedDate, setSelectedDate] = useState(todayDateKey);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      const now = new Date();
+      const nextTodayDateKey = formatDateKey(now);
+      setTodayDateKey(nextTodayDateKey);
+      if (followingCurrentMonth) {
+        setCurrentMonth(current => (
+          current.getFullYear() === now.getFullYear() && current.getMonth() === now.getMonth()
+            ? current
+            : new Date(now.getFullYear(), now.getMonth(), 1)
+        ));
+        setSelectedDate(current => current === nextTodayDateKey ? current : nextTodayDateKey);
+      }
+    }, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, [followingCurrentMonth]);
 
   const filteredActions = useMemo(() => {
     return actions.filter(a => {
@@ -72,43 +101,62 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7; // Lunes = 0
 
-  const prevMonth = () => setCurrentMonth(new Date(year, month - 1, 1));
-  const nextMonth = () => setCurrentMonth(new Date(year, month + 1, 1));
+  const selectMonth = (nextMonth: Date) => {
+    setFollowingCurrentMonth(false);
+    setCurrentMonth(nextMonth);
+    setSelectedDate(formatDateKey(nextMonth));
+  };
+  const prevMonth = () => selectMonth(new Date(year, month - 1, 1));
+  const nextMonth = () => selectMonth(new Date(year, month + 1, 1));
+  const selectToday = () => {
+    const today = new Date();
+    setFollowingCurrentMonth(true);
+    setCurrentMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+    setSelectedDate(formatDateKey(today));
+  };
+  const selectedDateLabel = new Date(`${selectedDate}T00:00:00`).toLocaleDateString('es-CO', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  const selectedDayActions = actions.filter(action => action.date === selectedDate);
+  const selectedDayReminders = petitionReminders.filter(reminder => reminder.date === selectedDate);
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Header Bar */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      {/* Header Bar — Liquid Glass */}
+      <div className="liquid-glass p-6 rounded-3xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="font-bold text-slate-800 text-base">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h3 className="font-serif text-xl text-[#141413]">
               Control de Términos Procesales y Audiencias
             </h3>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#EAE6DD] border border-[#D3D3CA] text-[#685A3F] font-semibold micro-label">
               Régimen Colombiano
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#636262] mt-1">
             Cómputo en días hábiles (CGP / CPACA) y diferenciación de días calendario
           </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* Switch de Vistas */}
-          <div className="flex p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-xs font-semibold">
+          <div className="flex p-1 bg-[#EAE6DD]/85 rounded-full border border-[#D3D3CA] text-xs font-semibold">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
-                viewMode === 'list' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-600 hover:text-slate-900'
+              className={`px-3.5 py-1.5 rounded-full transition-colors btn-press ${
+                viewMode === 'list' ? 'bg-[#141413] text-[#FCFBF9]' : 'text-[#41413F] hover:text-[#141413]'
               }`}
             >
               Lista de Actuaciones
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`px-3 py-1.5 rounded-md transition-all ${
-                viewMode === 'calendar' ? 'bg-white shadow-sm text-blue-600' : 'text-slate-600 hover:text-slate-900'
+              className={`px-3.5 py-1.5 rounded-full transition-colors btn-press ${
+                viewMode === 'calendar' ? 'bg-[#141413] text-[#FCFBF9]' : 'text-[#41413F] hover:text-[#141413]'
               }`}
             >
               Calendario Mensual
@@ -171,9 +219,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
       </div>
 
-      {/* Panel Desplegable: Guía de Términos Colombianos */}
+          {/* Panel Desplegable: Guía de Términos Colombianos */}
       {showLegalGuide && (
-        <div className="p-5 rounded-xl border border-blue-200 bg-blue-50/70 space-y-3 animate-in fade-in">
+        <div className="p-5 rounded-2xl border border-blue-200/90 bg-blue-50/75 space-y-3 animate-view-enter shadow-card">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-blue-700" />
@@ -220,9 +268,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* Vista de Lista */}
       {viewMode === 'list' && (
-        <div className="space-y-4">
+        <div className="space-y-4 tab-panel-enter">
           {/* Filtros de Lista */}
-          <div className="flex items-center justify-between gap-3 flex-wrap bg-white p-3.5 rounded-xl border border-slate-200">
+          <div className="flex items-center justify-between gap-3 flex-wrap bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-card">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-600">Mostrar:</span>
               <select
@@ -257,7 +305,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
           {/* Cards de Actuaciones */}
           {loading ? (
-            <div className="py-12 text-center text-slate-500 text-xs">Cargando actuaciones...</div>
+            <CardsSkeleton count={4} />
           ) : filteredActions.length === 0 ? (
             <div className="p-10 text-center text-slate-500 text-xs bg-white rounded-xl border border-slate-200 space-y-2">
               <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
@@ -433,14 +481,22 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             </h4>
             <div className="flex items-center gap-1.5">
               <button
+                onClick={selectToday}
+                className="px-2 py-1 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-semibold"
+              >
+                Hoy
+              </button>
+              <button
                 onClick={prevMonth}
                 className="p-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100"
+                aria-label="Mes anterior"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={nextMonth}
                 className="p-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100"
+                aria-label="Mes siguiente"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -470,15 +526,25 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               const dayNum = idx + 1;
               const dayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
               const dayActions = actions.filter(a => a.date === dayStr);
-              const isToday = dayStr === '2026-10-19';
+              const dayReminders = petitionReminders.filter(reminder => reminder.date === dayStr);
+              const isToday = dayStr === todayDateKey;
+              const isSelected = dayStr === selectedDate;
+              const annotationCount = dayActions.length + dayReminders.length;
 
               return (
-                <div
+                <button
                   key={dayStr}
-                  className={`h-28 p-1.5 rounded-lg border flex flex-col justify-between transition-all overflow-hidden ${
-                    isToday
-                      ? 'border-blue-500 bg-blue-50/30 font-bold ring-1 ring-blue-500'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                  type="button"
+                  onClick={() => {
+                    setFollowingCurrentMonth(false);
+                    setSelectedDate(dayStr);
+                  }}
+                  aria-pressed={isSelected}
+                  aria-label={`Seleccionar ${dayStr}, ${annotationCount} anotación(es)`}
+                  className={`w-full h-28 p-1.5 rounded-lg border flex flex-col justify-between transition-all overflow-hidden text-left ${
+                    isSelected
+                      ? 'border-blue-500 bg-blue-50/50 ring-1 ring-blue-500'
+                      : 'border-slate-200 hover:border-blue-300 bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
@@ -487,19 +553,18 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     }`}>
                       {dayNum}
                     </span>
-                    {dayActions.length > 0 && (
+                    {annotationCount > 0 && (
                       <span className="text-[10px] px-1 rounded-full bg-slate-200 text-slate-700 font-semibold">
-                        {dayActions.length}
+                        {annotationCount}
                       </span>
                     )}
                   </div>
 
                   <div className="space-y-1 overflow-y-auto max-h-20 text-[10px]">
                     {dayActions.map(act => (
-                      <div
+                      <span
                         key={act.id}
-                        onClick={() => onSelectCase(act.caseId)}
-                        className={`px-1.5 py-0.5 rounded truncate cursor-pointer font-medium ${
+                        className={`block px-1.5 py-0.5 rounded truncate font-medium ${
                           act.isCompleted
                             ? 'bg-slate-100 text-slate-500 line-through'
                             : act.urgency === 'vencido'
@@ -508,16 +573,116 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             ? 'bg-amber-100 text-amber-800 font-bold'
                             : 'bg-blue-100 text-blue-800'
                         }`}
-                        title={`${act.caseNumber} - ${act.title}`}
+                        title={`${act.caseNumber} - ${act.title}${act.description ? `: ${act.description}` : ''}`}
                       >
                         {act.title}
-                      </div>
+                      </span>
+                    ))}
+                    {dayReminders.map(reminder => (
+                      <span
+                        key={reminder.id}
+                        className={`block px-1.5 py-0.5 rounded truncate font-semibold ${
+                          reminder.status === 'answered_on_time'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : reminder.status === 'answered_late' || reminder.urgency === 'vencido'
+                              ? 'bg-rose-100 text-rose-800'
+                              : reminder.urgency === 'hoy'
+                                ? 'bg-amber-100 text-amber-800'
+                                : 'bg-amber-50 text-amber-800'
+                        }`}
+                        title={`${reminder.caseNumber} - ${reminder.title}. ${reminder.legalBasis}`}
+                      >
+                        {reminder.title}
+                      </span>
                     ))}
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
+
+          <section className="border-t border-slate-100 pt-4 space-y-3" aria-live="polite">
+            <div className="flex items-center justify-between gap-2">
+              <h5 className="text-sm font-bold text-slate-800 capitalize">
+                Anotaciones del {selectedDateLabel}
+              </h5>
+              <span className="text-xs text-slate-500">
+                {selectedDayActions.length + selectedDayReminders.length} elemento(s)
+              </span>
+            </div>
+
+            {loading ? (
+              <p className="text-xs text-slate-500 py-3">Cargando anotaciones...</p>
+            ) : selectedDayActions.length + selectedDayReminders.length === 0 ? (
+              <p className="text-xs text-slate-500 py-3">
+                No hay actuaciones ni vencimientos registrados para este día.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {selectedDayActions.map(action => (
+                  <article key={action.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/70">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <button
+                        onClick={() => onSelectCase(action.caseId)}
+                        className="font-mono text-[11px] font-bold text-blue-700 hover:underline"
+                      >
+                        {action.caseNumber}
+                      </button>
+                      <span className="text-[11px] text-slate-500">{action.caseTitle}</span>
+                      <span className={`ml-auto text-[10px] font-semibold ${action.isCompleted ? 'text-emerald-700' : 'text-slate-600'}`}>
+                        {action.isCompleted ? 'Cumplida' : action.urgency === 'vencido' ? 'Vencida' : action.urgency === 'hoy' ? 'Vence hoy' : 'Pendiente'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-slate-800">{action.title}</p>
+                    {action.description && <p className="mt-1 text-xs text-slate-600">{action.description}</p>}
+                    {action.time && <p className="mt-1 text-[11px] text-slate-500">Hora: {action.time}</p>}
+                  </article>
+                ))}
+
+                {selectedDayReminders.map(reminder => (
+                  <article
+                    key={reminder.id}
+                    className={`p-3 rounded-lg border ${
+                      reminder.status === 'answered_on_time'
+                        ? 'border-emerald-200 bg-emerald-50'
+                        : reminder.status === 'answered_late' || reminder.urgency === 'vencido'
+                          ? 'border-rose-200 bg-rose-50'
+                          : 'border-amber-200 bg-amber-50'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <button
+                        onClick={() => onSelectCase(reminder.caseId)}
+                        className="font-mono text-[11px] font-bold text-blue-700 hover:underline"
+                      >
+                        {reminder.caseNumber}
+                      </button>
+                      <span className="text-[11px] text-slate-600">{reminder.caseTitle}</span>
+                      <span className="ml-auto text-[10px] font-semibold">
+                        {reminder.status === 'answered_on_time'
+                          ? 'Respuesta registrada a tiempo'
+                          : reminder.status === 'answered_late'
+                            ? `Respuesta registrada el ${reminder.responseDate} (fuera de plazo)`
+                            : reminder.urgency === 'vencido'
+                              ? `Vencido hace ${Math.abs(reminder.daysDiff)} día(s)`
+                              : reminder.daysDiff === 0
+                                ? 'Vence hoy'
+                                : `Faltan ${reminder.daysDiff} día(s)`}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-slate-800">{reminder.title}</p>
+                    <p className="mt-1 text-xs text-slate-600">{reminder.legalBasis}</p>
+                    {reminder.responseTitle && (
+                      <p className="mt-1 text-xs text-slate-600">Actuación registrada: {reminder.responseTitle}</p>
+                    )}
+                    <p className="mt-1 text-[10px] text-slate-500">
+                      Cómputo automático orientativo desde la radicación; confirmar recepción y regla aplicable al caso.
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
       )}
 

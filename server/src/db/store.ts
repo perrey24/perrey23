@@ -13,10 +13,12 @@ import {
   User,
   UserRole,
   OfficialSource,
-  AuditLogEntry
+  AuditLogEntry,
+  PetitionDeadlineReminder
 } from '../types';
 import { SEED_CASES, SEED_ACTIONS, SEED_DOCUMENTS, SEED_SOURCES, SEED_AUDIT } from './seedData';
 import { calculateTermStatus } from '../services/termCalculator';
+import { addBusinessDays } from '../services/colombianHolidays';
 
 interface DatabaseSchema {
   cases: LegalCase[];
@@ -33,6 +35,31 @@ function hashPasswordSync(password: string): string {
   const salt = randomBytes(16);
   const derived = scryptSync(password, salt, 64);
   return `${salt.toString('base64url')}:${derived.toString('base64url')}`;
+}
+
+function dateFromKey(dateKey: string): Date {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function dateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function normalizeLegalText(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function isDocumentedPetitionResponse(text: string): boolean {
+  const normalized = normalizeLegalText(text);
+  if (!normalized.includes('peticion') || !/respuesta|contestacion/.test(normalized)) return false;
+  if (/\b(?:no se (?:ha )?|no fue |sin |pendiente de )(?:notific|comunic|enviad|entregad|radicad|respuesta)/.test(normalized)) {
+    return false;
+  }
+  return /notific|comunic|enviad|entregad|radicad/.test(normalized);
 }
 
 export function defaultSeedUsers(): User[] {
@@ -462,6 +489,59 @@ export class JsonDataStore {
     return actions.sort((a, b) => {
       if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
       return new Date(a.date).getTime() - new Date(b.date).getTime();
+    });
+  }
+
+  public getPetitionDeadlineReminders(currentUser?: User): PetitionDeadlineReminder[] {
+    const allowedCaseIds = currentUser?.role === 'STUDENT'
+      ? new Set(this.data.cases.filter(c => c.responsibleId === currentUser.id).map(c => c.id))
+      : null;
+    const petitionActions = this.data.actions.filter(action => {
+      if (action.type !== 'radicacion') return false;
+      if (allowedCaseIds && !allowedCaseIds.has(action.caseId)) return false;
+      const text = normalizeLegalText(`${action.title} ${action.description}`);
+      return text.includes('derecho de peticion');
+    });
+
+    return petitionActions.map(action => {
+      const text = normalizeLegalText(`${action.title} ${action.description}`);
+      const businessDays: PetitionDeadlineReminder['businessDays'] =
+        /documentos?|informacion|copias?/.test(text) ? 10 :
+        /consulta|concepto/.test(text) ? 30 : 15;
+      const deadline = dateKey(addBusinessDays(dateFromKey(action.date), businessDays));
+      const responses = this.data.actions
+        .filter(candidate => {
+          if (candidate.caseId !== action.caseId || candidate.id === action.id || candidate.date < action.date) return false;
+          return isDocumentedPetitionResponse(`${candidate.title} ${candidate.description}`);
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const response = responses[0];
+      const status: PetitionDeadlineReminder['status'] = !response
+        ? 'pending'
+        : response.date <= deadline ? 'answered_on_time' : 'answered_late';
+      const termStatus = calculateTermStatus(deadline, status !== 'pending', 'termino_procesal');
+      const legalBasis = businessDays === 10
+        ? 'Ley 1755 de 2015, artículo 14: solicitudes de documentos e información (10 días hábiles).'
+        : businessDays === 30
+          ? 'Ley 1755 de 2015, artículo 14: consultas (30 días hábiles).'
+          : 'Ley 1755 de 2015, artículo 14: plazo general de respuesta (15 días hábiles).';
+
+      return {
+        id: `petition-deadline-${action.id}`,
+        sourceActionId: action.id,
+        caseId: action.caseId,
+        caseNumber: action.caseNumber,
+        caseTitle: action.caseTitle,
+        title: 'Vencimiento de respuesta a derecho de petición',
+        date: deadline,
+        businessDays,
+        legalBasis,
+        status,
+        responseDate: response?.date,
+        responseTitle: response?.title,
+        daysDiff: termStatus.daysDiff,
+        urgency: termStatus.urgency
+      };
     });
   }
 

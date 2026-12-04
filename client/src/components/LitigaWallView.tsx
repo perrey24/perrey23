@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { JudicialStateItem } from '../types';
 import { INITIAL_JUDICIAL_STATES, PORTFOLIOS } from '../services/judicialStates';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface LitigaWallViewProps {
   onNavigateToDrafts?: (caseNumber?: string, caseTitle?: string) => void;
@@ -97,29 +98,29 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
   const starredCount = states.filter(s => !!s.starred).length;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
-      {/* Litiga Header Card & Portfolio Indicator */}
-      <div className="bg-gradient-to-r from-navy-900 via-slate-900 to-navy-950 text-white rounded-2xl p-6 border border-slate-800 shadow-xl relative overflow-hidden">
+      {/* Litiga Header Card & Portfolio Indicator — Liquid Glass Dark */}
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl p-6 sm:p-7 relative overflow-hidden">
         {/* Glow accent */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#AB8C52]/12 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                Vigilancia Judicial Activa · Litiga Engine
+            <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+              <span className="px-3 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5 micro-label">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                Vigilancia Activa · Litiga Engine
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-[#B0A38B] font-mono">
                 Rama Judicial · SAMAI · TYBA
               </span>
             </div>
 
-            <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-3">
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#FCFBF9] tracking-tight flex items-center gap-3">
               Muro de Estados & Novedades Procesales
             </h1>
-            <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+            <p className="text-sm text-[#D5D2CA] mt-1.5 max-w-2xl leading-relaxed">
               Monitoreo y extracción automatizada de Estados Electrónicos, providencias y traslados de lista publicados a las 8:00 AM en los despachos judiciales de Colombia.
             </p>
           </div>
@@ -127,17 +128,17 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
           {/* Quick Controls */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Portfolio Selector */}
-            <div className="bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2 flex items-center gap-2 text-xs">
-              <Building2 className="w-4 h-4 text-blue-400" />
+            <div className="bg-white/[0.06] border border-white/[0.12] rounded-2xl px-3.5 py-2 flex items-center gap-2.5 text-xs">
+              <Building2 className="w-4 h-4 text-[#AB8C52]" />
               <div>
-                <p className="text-[10px] text-slate-400 font-medium">Portafolio en Monitoreo:</p>
+                <p className="text-[10px] text-[#B0A38B] font-medium">Portafolio en Monitoreo:</p>
                 <select 
                   value={selectedPortfolio}
                   onChange={e => setSelectedPortfolio(e.target.value)}
-                  className="bg-transparent text-white font-bold text-xs focus:outline-none cursor-pointer"
+                  className="bg-transparent text-[#FCFBF9] font-semibold text-xs focus:outline-none cursor-pointer"
                 >
                   {PORTFOLIOS.map(p => (
-                    <option key={p.id} value={p.id} className="bg-slate-900 text-white">
+                    <option key={p.id} value={p.id} className="bg-[#141413] text-[#FCFBF9]">
                       {p.name} ({p.nit})
                     </option>
                   ))}
@@ -149,13 +150,13 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
             <button
               onClick={handleSyncStates}
               disabled={isSyncing}
-              className={`px-4 py-2.5 rounded-xl font-bold text-xs text-white shadow-lg flex items-center gap-2 transition-all ${
+              className={`px-4 py-2.5 rounded-full font-semibold text-xs text-[#141413] flex items-center gap-2 transition-colors btn-press ${
                 isSyncing 
-                  ? 'bg-blue-700 opacity-80 cursor-wait' 
-                  : 'bg-blue-600 hover:bg-blue-500 shadow-blue-600/30 active:scale-95'
+                  ? 'bg-[#AB8C52]/70 cursor-wait' 
+                  : 'bg-[#AB8C52] hover:bg-[#C2A267]'
               }`}
             >
-              <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'Sincronizando...' : 'Sincronizar Estados'}</span>
             </button>
 
@@ -164,48 +165,48 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
               href="https://consultaprocesos.ramajudicial.gov.co/Procesos/NumeroRadicacion"
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-full text-xs font-semibold text-[#F5F2EC] bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] transition-colors flex items-center gap-1.5 btn-press"
               title="Abrir Consulta Procesos oficial de la Rama Judicial"
             >
               <span>Rama Judicial</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#E8D4AE]" />
             </a>
           </div>
         </div>
 
         {/* Sync Info Footer */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-3">
+        <div className="mt-5 pt-4 border-t border-white/[0.1] flex flex-wrap items-center justify-between text-xs text-[#B0A38B] gap-3">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span className="flex items-center gap-1.5 text-[#D5D2CA]">
+              <ShieldCheck className="w-4 h-4 text-[#AB8C52]" />
               <span>Cómputo hábil CGP Art. 118 / Ley Emiliani 51 de 1983</span>
             </span>
             <span>•</span>
-            <span className="font-mono text-slate-400">Última captura: Hoy, 08:00:15 AM</span>
+            <span className="font-mono text-[#B0A38B]">Última captura: Hoy, 08:00:15 AM</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[11px] border border-blue-500/30">
-              5 Estados Registrados
+            <span className="px-2.5 py-0.5 rounded-full bg-white/[0.08] text-[#E8D4AE] font-mono text-[11px] border border-white/[0.12]">
+              {states.length} Estados Registrados
             </span>
-            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[11px] border border-rose-500/30">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#94250E]/30 text-rose-200 font-mono text-[11px] border border-rose-400/30">
               {criticalCount} en Término Crítico
             </span>
           </div>
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      {/* Filter & Search Bar — Liquid Glass */}
+      <div className="liquid-glass p-4 rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+          <Search className="w-4 h-4 text-[#636262] absolute left-3.5 top-3" />
           <input
             type="text"
             placeholder="Buscar por radicado de 23 dígitos, título del caso, despacho o actuación..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder:text-slate-400 font-sans"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#FCFBF9]/90 border border-[#D3D3CA] rounded-full text-xs text-[#141413] focus:ring-2 focus:ring-[#AB8C52] focus:outline-none placeholder:text-[#636262]"
           />
         </div>
 
@@ -213,10 +214,10 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
         <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
           <button
             onClick={() => setActiveFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors btn-press ${
               activeFilter === 'all'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'bg-[#141413] text-[#FCFBF9]'
+                : 'bg-[#EAE6DD]/80 text-[#41413F] hover:bg-[#EAE6DD]'
             }`}
           >
             Todos ({states.length})
@@ -277,9 +278,9 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
             return (
               <div
                 key={item.id}
-                className={`bg-white rounded-xl border transition-all p-5 hover:shadow-md ${
-                  !item.isRead ? 'border-l-4 border-l-blue-600' : 'border-slate-200'
-                } ${isCritical ? 'border-rose-300 bg-gradient-to-r from-rose-50/20 via-white to-white' : ''}`}
+                className={`bg-white rounded-2xl border p-5 shadow-card card-interactive ${
+                  !item.isRead ? 'border-l-4 border-l-blue-600' : 'border-slate-200/80'
+                } ${isCritical ? 'border-rose-300 bg-gradient-to-r from-rose-50/30 via-white to-white' : ''}`}
               >
                 {/* Header row: Radicado + Badges + Actions */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -467,9 +468,9 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
       </div>
 
       {/* Modal de Detalle de Providencia Oficial */}
-      {selectedStateModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <ModalShell isOpen={!!selectedStateModal} onClose={() => setSelectedStateModal(null)} maxWidthClass="max-w-2xl">
+        {selectedStateModal && (
+          <div className="bg-white rounded-2xl w-full max-h-[90vh] flex flex-col shadow-elevated border border-slate-200/90 overflow-hidden">
             {/* Header */}
             <div className="p-5 border-b border-slate-200 flex items-start justify-between bg-slate-50 rounded-t-2xl">
               <div>
@@ -555,8 +556,8 @@ export const LitigaWallView: React.FC<LitigaWallViewProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
     </div>
   );

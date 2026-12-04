@@ -13,7 +13,8 @@ import {
   ExternalLink,
   Download
 } from 'lucide-react';
-import { LegalCase, LegalAction, LegalDocumentRecord } from '../types';
+import { LegalCase } from '../types';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface CaseDetailModalProps {
   legalCase: LegalCase | null;
@@ -53,8 +54,8 @@ export const CaseDetailModal: React.FC<CaseDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <ModalShell isOpen={!!legalCase} onClose={onClose} maxWidthClass="max-w-4xl">
+      <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full max-h-[90vh] flex flex-col overflow-hidden">
         
         {/* Header Modal */}
         <div className="p-6 border-b border-slate-200 bg-slate-50 flex items-start justify-between gap-4">
@@ -138,6 +139,7 @@ export const CaseDetailModal: React.FC<CaseDetailModalProps> = ({
 
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
+          <div key={activeTab} className="tab-panel-enter">
           {activeTab === 'info' && (
             <div className="space-y-6">
               {/* Partes procesales */}
@@ -366,6 +368,7 @@ export const CaseDetailModal: React.FC<CaseDetailModalProps> = ({
               )}
             </div>
           )}
+          </div>
         </div>
 
         {/* Modal Footer */}
@@ -375,13 +378,13 @@ export const CaseDetailModal: React.FC<CaseDetailModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold btn-press"
           >
             Cerrar Vista
           </button>
         </div>
 
       </div>
-    </div>
+    </ModalShell>
   );
 };

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterAll } from 'vitest';
 import { calculateTermStatus } from '../services/termCalculator';
 import { isColombianJudicialNonWorkingDay, addBusinessDays, getColombianHolidays } from '../services/colombianHolidays';
 import { generateLegalDocument } from '../services/docGenerator';
@@ -8,6 +8,7 @@ import { hashPassword, verifyPassword, createSession, getSession, checkRateLimit
 import { User } from '../types';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 
 describe('LexFlow Colombia - Pruebas de Lógica Jurídica y Términos Procesales', () => {
   it('Debe identificar festivos y fines de semana colombianos (Ley Emiliani)', () => {
@@ -147,8 +148,14 @@ describe('LexFlow Colombia - Anonimización y Minimización de PII (Ley 1581 de 
 });
 
 describe('LexFlow Colombia - Almacén de Datos, Fuentes Oficiales y Auditoría', () => {
-  const testDbDir = path.join(__dirname, '../../test-data');
+  const testDbDir = path.join(os.tmpdir(), `lexflow-test-data-${process.pid}`);
   let testStore: JsonDataStore;
+
+  afterAll(() => {
+    if (fs.existsSync(testDbDir)) {
+      fs.rmSync(testDbDir, { recursive: true, force: true });
+    }
+  });
 
   beforeEach(() => {
     if (fs.existsSync(testDbDir)) {
@@ -166,6 +173,73 @@ describe('LexFlow Colombia - Almacén de Datos, Fuentes Oficiales y Auditoría',
     expect(metrics.activeCases + metrics.inProgressCases + metrics.suspendedCases + metrics.inRulingCases + metrics.closedCases).toBe(metrics.totalCases);
     expect(metrics.casesByArea.length).toBeGreaterThan(0);
     expect(metrics.workloadByAssignee.length).toBeGreaterThan(0);
+  });
+
+  it('Debe calcular vencimientos de derechos de petición y detectar respuestas registradas', () => {
+    const legalCase = testStore.getCases()[0];
+    const petition = testStore.createAction({
+      caseId: legalCase.id,
+      caseNumber: legalCase.caseNumber,
+      caseTitle: legalCase.title,
+      title: 'Radicación de derecho de petición general',
+      type: 'radicacion',
+      date: '2026-10-01',
+      description: 'Petición general radicada ante la entidad.',
+      isCompleted: true,
+      proceduralTermType: 'dias_calendario',
+      legalVerificationStatus: 'pendiente_verificacion',
+      legalVerificationNotes: '',
+      responsible: legalCase.assignee
+    });
+
+    const deadline = testStore.getPetitionDeadlineReminders()
+      .find(reminder => reminder.sourceActionId === petition.id);
+    expect(deadline?.date).toBe('2026-10-23');
+    expect(deadline?.businessDays).toBe(15);
+    expect(deadline?.status).toBe('pending');
+
+    testStore.createAction({
+      caseId: legalCase.id,
+      caseNumber: legalCase.caseNumber,
+      caseTitle: legalCase.title,
+      title: 'Notificación de respuesta al derecho de petición',
+      type: 'radicacion',
+      date: '2026-10-22',
+      description: 'Se notificó respuesta de fondo.',
+      isCompleted: true,
+      proceduralTermType: 'dias_calendario',
+      legalVerificationStatus: 'verificado',
+      legalVerificationNotes: '',
+      responsible: legalCase.assignee
+    });
+
+    const answeredDeadline = testStore.getPetitionDeadlineReminders()
+      .find(reminder => reminder.sourceActionId === petition.id);
+    expect(answeredDeadline?.status).toBe('answered_on_time');
+    expect(answeredDeadline?.responseDate).toBe('2026-10-22');
+  });
+
+  it('Debe aplicar el plazo de 10 días hábiles a peticiones de documentos', () => {
+    const legalCase = testStore.getCases()[0];
+    const petition = testStore.createAction({
+      caseId: legalCase.id,
+      caseNumber: legalCase.caseNumber,
+      caseTitle: legalCase.title,
+      title: 'Radicar derecho de petición de información y documentos',
+      type: 'radicacion',
+      date: '2026-10-01',
+      description: 'Solicitud de copias del expediente.',
+      isCompleted: true,
+      proceduralTermType: 'dias_calendario',
+      legalVerificationStatus: 'pendiente_verificacion',
+      legalVerificationNotes: '',
+      responsible: legalCase.assignee
+    });
+
+    const deadline = testStore.getPetitionDeadlineReminders()
+      .find(reminder => reminder.sourceActionId === petition.id);
+    expect(deadline?.date).toBe('2026-10-16');
+    expect(deadline?.businessDays).toBe(10);
   });
 
   it('Debe filtrar casos por estudiante asignado respetando el alcance del rol STUDENT', () => {

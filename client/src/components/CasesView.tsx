@@ -19,6 +19,7 @@ import {
   Building2
 } from 'lucide-react';
 import { LegalCase, LegalArea, CaseStatus } from '../types';
+import { ModalShell, TableSkeleton } from './ui/PremiumPrimitives';
 
 interface CasesViewProps {
   cases: LegalCase[];
@@ -84,13 +85,58 @@ export const CasesView: React.FC<CasesViewProps> = ({
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-5">
-      
-      {/* Top Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
+      {/* Mini KPIs de Expedientes — Liquid Glass */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="liquid-glass px-5 py-4 rounded-2xl flex items-center justify-between card-interactive">
+          <div>
+            <span className="text-[10px] font-semibold micro-label text-[#636262] block">Total Cartera</span>
+            <span className="font-display-serif text-3xl font-normal text-[#141413] tabular-nums">{cases.length}</span>
+          </div>
+          <div className="w-10 h-10 rounded-full bg-[#EAE6DD] border border-[#D3D3CA] text-[#141413] flex items-center justify-center">
+            <Scale className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="liquid-glass px-5 py-4 rounded-2xl flex items-center justify-between card-interactive">
+          <div>
+            <span className="text-[10px] font-semibold micro-label text-[#636262] block">Activos / Trámite</span>
+            <span className="font-display-serif text-3xl font-normal text-[#806430] tabular-nums">
+              {cases.filter(c => c.status === 'activo' || c.status === 'en_tramite').length}
+            </span>
+          </div>
+          <div className="w-10 h-10 rounded-full bg-[#AB8C52]/15 border border-[#AB8C52]/35 text-[#806430] flex items-center justify-center">
+            <CheckCircle className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="liquid-glass px-5 py-4 rounded-2xl flex items-center justify-between card-interactive">
+          <div>
+            <span className="text-[10px] font-semibold micro-label text-[#636262] block">Para Fallo</span>
+            <span className="font-display-serif text-3xl font-normal text-[#141413] tabular-nums">
+              {cases.filter(c => c.status === 'en_fallo').length}
+            </span>
+          </div>
+          <div className="w-10 h-10 rounded-full bg-[#EAE6DD] border border-[#D3D3CA] text-[#41413F] flex items-center justify-center">
+            <Clock className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="liquid-glass px-5 py-4 rounded-2xl flex items-center justify-between card-interactive">
+          <div>
+            <span className="text-[10px] font-semibold micro-label text-[#636262] block">Pro-Bono</span>
+            <span className="font-display-serif text-3xl font-normal text-[#806430] tabular-nums">
+              {cases.filter(c => c.isProBono).length}
+            </span>
+          </div>
+          <div className="w-10 h-10 rounded-full bg-[#AB8C52]/15 border border-[#AB8C52]/35 text-[#806430] flex items-center justify-center">
+            <FileText className="w-4 h-4" />
+          </div>
+        </div>
+      </div>
+
+      {/* Top Filter Bar — Liquid Glass */}
+      <div className="liquid-glass p-4 rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+          <Search className="w-4 h-4 text-[#636262] absolute left-3.5 top-3" />
           <input
             type="text"
             placeholder="Buscar por radicado, título, demandante, demandado o despacho judicial..."
@@ -132,7 +178,7 @@ export const CasesView: React.FC<CasesViewProps> = ({
 
           <button
             onClick={onOpenNewCase}
-            className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 shadow-sm"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 shadow-sm shadow-blue-600/20 btn-press"
           >
             <Plus className="w-4 h-4" />
             <span>Nuevo Caso</span>
@@ -141,12 +187,9 @@ export const CasesView: React.FC<CasesViewProps> = ({
       </div>
 
       {/* Cases Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-slate-500 text-xs">
-            <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <p>Cargando expedientes jurídicos...</p>
-          </div>
+          <TableSkeleton rows={5} />
         ) : filteredCases.length === 0 ? (
           <div className="py-16 text-center text-slate-500 text-xs space-y-2">
             <Scale className="w-10 h-10 text-slate-300 mx-auto" />
@@ -310,27 +353,27 @@ export const CasesView: React.FC<CasesViewProps> = ({
       </div>
 
       {/* Modal de confirmación para eliminar caso */}
-      {caseToDelete && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-5 max-w-md w-full space-y-4 animate-in fade-in zoom-in-95">
+      <ModalShell isOpen={!!caseToDelete} onClose={() => setCaseToDelete(null)} maxWidthClass="max-w-md">
+        {caseToDelete && (
+          <div className="bg-white rounded-2xl shadow-elevated border border-slate-200 p-6 w-full space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-slate-900">
                   ¿Confirmar eliminación del expediente?
                 </h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Está a punto de eliminar el expediente <strong>{caseToDelete.caseNumber}</strong> ({caseToDelete.title}). Se eliminarán también las actuaciones procesales y vínculos asociados.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button
                 onClick={() => setCaseToDelete(null)}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 border border-slate-300 hover:bg-slate-100"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 border border-slate-300 hover:bg-slate-100 btn-press"
               >
                 Cancelar
               </button>
@@ -339,14 +382,14 @@ export const CasesView: React.FC<CasesViewProps> = ({
                   onDeleteCase(caseToDelete.id);
                   setCaseToDelete(null);
                 }}
-                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm btn-press"
               >
                 Sí, Eliminar Expediente
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
     </div>
   );

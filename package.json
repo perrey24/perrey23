@@ -21,5 +21,8 @@
     "terminos-procesales"
   ],
   "author": "LexFlow Colombia Team",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "antigravity-cli": "^0.0.1"
+  }
 }

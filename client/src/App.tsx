@@ -22,8 +22,8 @@ import { LegalProjectsView } from './components/LegalProjectsView';
 import { JurisprudenceFinderView } from './components/JurisprudenceFinderView';
 
 import { api } from './services/api';
-import { LegalCase, LegalAction, LegalDocumentRecord, DashboardMetrics, User } from './types';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { LegalCase, LegalAction, PetitionDeadlineReminder, LegalDocumentRecord, DashboardMetrics, User } from './types';
+import { ToastBanner } from './components/ui/PremiumPrimitives';
 
 export const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<string>('landing');
@@ -33,6 +33,7 @@ export const App: React.FC = () => {
 
   const [cases, setCases] = useState<LegalCase[]>([]);
   const [actions, setActions] = useState<LegalAction[]>([]);
+  const [petitionReminders, setPetitionReminders] = useState<PetitionDeadlineReminder[]>([]);
   const [documents, setDocuments] = useState<LegalDocumentRecord[]>([]);
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [isAiLive, setIsAiLive] = useState<boolean>(false);
@@ -58,12 +59,17 @@ export const App: React.FC = () => {
     setCurrentView('drafts');
   };
 
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+
   // Toast
-  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
+  const [toast, setToast] = useState<{ id: number; message: string; type: 'success' | 'error' | 'info' } | null>(null);
 
   const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 4000);
+    const id = Date.now();
+    setToast({ id, message, type });
+    setTimeout(() => {
+      setToast((prev) => (prev?.id === id ? null : prev));
+    }, 4000);
   };
 
   // Cargar datos
@@ -81,9 +87,10 @@ export const App: React.FC = () => {
       }
 
       // 2. Cargar datos principales
-      const [casesData, actionsData, docsData, metricsData, healthData] = await Promise.all([
+      const [casesData, actionsData, petitionRemindersData, docsData, metricsData, healthData] = await Promise.all([
         api.getCases(),
         api.getActions(),
+        api.getPetitionDeadlineReminders(),
         api.getDocuments(),
         api.getMetrics(),
         fetch('/api/health').then(r => r.json()).catch(() => ({ aiProvider: 'heuristic-mock-demo' }))
@@ -91,6 +98,7 @@ export const App: React.FC = () => {
 
       setCases(casesData);
       setActions(actionsData);
+      setPetitionReminders(petitionRemindersData);
       setDocuments(docsData);
       setMetrics(metricsData);
       setIsAiLive(healthData.aiProvider === 'gemini-live');
@@ -274,34 +282,14 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`font-sans ${currentView === 'landing' ? 'min-h-screen bg-[#050811] text-slate-100 overflow-y-auto' : 'flex h-screen bg-slate-100 overflow-hidden'}`}>
+    <div className={`font-editorial ${currentView === 'landing' ? 'min-h-screen bg-[#EAE6DD] text-[#141413] overflow-y-auto' : 'flex h-screen bg-[#EAE6DD] text-[#141413] overflow-hidden'}`}>
       
       {/* Toast Notification */}
-      {toast && (
-        <div className={`fixed top-4 right-4 z-50 p-3.5 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs font-semibold animate-in slide-in-from-top-3 ${
-          toast.type === 'success'
-            ? 'bg-emerald-600 text-white border-emerald-500'
-            : toast.type === 'error'
-            ? 'bg-rose-600 text-white border-rose-500'
-            : 'bg-slate-800 text-white border-slate-700'
-        }`}>
-          {toast.type === 'success' && <CheckCircle2 className="w-4 h-4" />}
-          {toast.type === 'error' && <AlertCircle className="w-4 h-4" />}
-          {toast.type === 'info' && <Info className="w-4 h-4" />}
-          <span>{toast.message}</span>
-          <button onClick={() => setToast(null)} className="ml-2 hover:opacity-80">
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
+      <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
 
       {currentView === 'landing' ? (
         <LandingView
           onEnterApp={handleEnterApp}
-          onOpenLoginModal={() => {
-            setPendingTargetView('dashboard');
-            setIsLoginModalOpen(true);
-          }}
           urgentActionsCount={metrics?.upcomingDeadlinesCount || 0}
         />
       ) : (
@@ -311,14 +299,22 @@ export const App: React.FC = () => {
             currentView={currentView}
             onSelectView={handleSelectView}
             onResetDb={handleResetDb}
-            isAiLive={isAiLive}
-            currentUser={currentUser}
-            onOpenLoginModal={() => setIsLoginModalOpen(true)}
+            isMobileOpen={isMobileSidebarOpen}
+            onCloseMobile={() => setIsMobileSidebarOpen(false)}
           />
 
           {/* Contenido Principal */}
-          <div className="flex-1 flex flex-col h-screen min-w-0 overflow-hidden">
-            
+          <div className="flex-1 flex flex-col h-screen min-w-0 overflow-hidden relative">
+            {/* Profundidad atmosférica cálida para refracción Liquid Glass */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+            >
+              <div className="absolute -top-40 right-[8%] w-[540px] h-[540px] rounded-full bg-[#AB8C52]/14 blur-[120px]" />
+              <div className="absolute top-[38%] left-[14%] w-[460px] h-[460px] rounded-full bg-[#FCFBF9]/80 blur-[110px]" />
+              <div className="absolute -bottom-32 right-[22%] w-[500px] h-[500px] rounded-full bg-[#B0A38B]/20 blur-[130px]" />
+            </div>
+
             {/* Cabecera Superior */}
             <Header
               currentView={currentView}
@@ -328,11 +324,12 @@ export const App: React.FC = () => {
               onNavigateToCalendar={() => setCurrentView('calendar')}
               currentUser={currentUser}
               onOpenLoginModal={() => setIsLoginModalOpen(true)}
-              onReturnToLanding={() => setCurrentView('landing')}
+              onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
             />
 
             {/* Vistas Dinámicas */}
-            <main className="flex-1 overflow-y-auto bg-slate-50/60 pb-12">
+            <main className="ecosystem-main relative z-10 flex-1 overflow-y-auto pb-16">
+              <div key={currentView} className="animate-view-enter">
           {currentView === 'dashboard' && (
             <DashboardView
               metrics={metrics}
@@ -384,6 +381,7 @@ export const App: React.FC = () => {
           {currentView === 'calendar' && (
             <CalendarView
               actions={actions}
+              petitionReminders={petitionReminders}
               cases={cases}
               loading={loading}
               onOpenNewAction={() => handleOpenNewAction()}
@@ -450,10 +448,11 @@ export const App: React.FC = () => {
               onShowToast={showToast}
             />
           )}
-        </main>
-      </div>
-    </>
-  )}
+              </div>
+            </main>
+          </div>
+        </>
+      )}
 
       {/* Modales Globales */}
       <CaseDetailModal

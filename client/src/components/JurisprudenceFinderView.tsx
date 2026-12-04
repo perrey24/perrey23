@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { JurisprudenceLine, JurisprudenceRuling, LegalCase, PrecedentRole } from '../types';
 import { JURISPRUDENCE_LINES } from '../data/jurisprudenceLinesData';
+import { ModalShell } from './ui/PremiumPrimitives';
 
 interface JurisprudenceFinderViewProps {
   cases: LegalCase[];
@@ -146,53 +147,53 @@ export const JurisprudenceFinderView: React.FC<JurisprudenceFinderViewProps> = (
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-6">
       
       {/* ===================================================================== */}
-      {/* 1. HERO HEADER: METODOLOGÍA DE LÍNEA JURISPRUDENCIAL                  */}
+      {/* 1. HERO HEADER: METODOLOGÍA DE LÍNEA JURISPRUDENCIAL — LIQUID GLASS   */}
       {/* ===================================================================== */}
-      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-xl border border-indigo-900/40 relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="liquid-glass-dark text-[#F5F2EC] rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-80 h-80 bg-[#AB8C52]/12 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="space-y-2 z-10 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-indigo-400" /> Líneas Jurisprudenciales & Precedente Vinculante
+        <div className="space-y-2.5 z-10 max-w-4xl relative">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-3 py-0.5 rounded-full bg-[#AB8C52]/20 text-[#E8D4AE] border border-[#AB8C52]/40 text-[10px] font-semibold micro-label flex items-center gap-1.5">
+              <Scale className="w-3.5 h-3.5 text-[#AB8C52]" /> Líneas Jurisprudenciales & Precedente Vinculante
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-[#B0A38B] font-mono">
               Doctrina de las Altas Cortes · Metodología Genealógica
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="font-serif text-2xl sm:text-3xl tracking-tight text-[#FCFBF9] flex items-center gap-2">
             <span>Buscador de Jurisprudencia: De la Sentencia Hito a tu Caso</span>
           </h1>
 
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#D5D2CA] leading-relaxed">
             Rastree la evolución histórica y el balance constitucional del precedente judicial. 
-            Conecte desde la <strong>Sentencia Hito Fundadora</strong>, pasando por los <strong>Giros Doctrinales</strong> y las 
-            <strong> Sentencias Consolidadoras</strong>, hasta la <strong>Doctrina Vigente</strong> de la Corte, para conocer con exactitud 
+            Conecte desde la <strong className="text-white">Sentencia Hito Fundadora</strong>, pasando por los <strong className="text-white">Giros Doctrinales</strong> y las 
+            <strong className="text-white"> Sentencias Consolidadoras</strong>, hasta la <strong className="text-white">Doctrina Vigente</strong> de la Corte, para conocer con exactitud 
             qué han resuelto los altos tribunales ante las situaciones fácticas específicas de sus casos.
           </p>
         </div>
 
         {/* Resumen de los 4 Eslabones */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-5 pt-4 border-t border-slate-800/80 text-xs">
-          <div className="flex items-center gap-2 text-amber-300">
-            <span className="w-5 h-5 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-[10px] font-bold">1</span>
-            <span className="font-semibold">Sentencia Hito Fundadora</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/[0.1] text-xs relative z-10">
+          <div className="flex items-center gap-2 text-[#E8D4AE]">
+            <span className="w-5 h-5 rounded-full bg-[#AB8C52]/20 border border-[#AB8C52]/45 flex items-center justify-center text-[10px] font-bold">1</span>
+            <span className="font-medium">Sentencia Hito Fundadora</span>
           </div>
-          <div className="flex items-center gap-2 text-indigo-300">
-            <span className="w-5 h-5 rounded-full bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-[10px] font-bold">2</span>
-            <span className="font-semibold">Giro / Modificadora</span>
+          <div className="flex items-center gap-2 text-[#D5D2CA]">
+            <span className="w-5 h-5 rounded-full bg-white/[0.1] border border-white/[0.2] flex items-center justify-center text-[10px] font-bold">2</span>
+            <span className="font-medium">Giro / Modificadora</span>
           </div>
           <div className="flex items-center gap-2 text-emerald-300">
             <span className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-[10px] font-bold">3</span>
-            <span className="font-semibold">Consolidadora / Carga</span>
+            <span className="font-medium">Consolidadora / Carga</span>
           </div>
-          <div className="flex items-center gap-2 text-blue-300">
-            <span className="w-5 h-5 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-[10px] font-bold">4</span>
-            <span className="font-semibold">Doctrina Vigente Hoy</span>
+          <div className="flex items-center gap-2 text-[#FCFBF9]">
+            <span className="w-5 h-5 rounded-full bg-white/[0.15] border border-white/[0.3] flex items-center justify-center text-[10px] font-bold">4</span>
+            <span className="font-medium">Doctrina Vigente Hoy</span>
           </div>
         </div>
       </div>
@@ -524,7 +525,7 @@ export const JurisprudenceFinderView: React.FC<JurisprudenceFinderViewProps> = (
 
         {/* Respuesta de la Corte para el Escenario Elegido */}
         {activeLine.caseApplications[selectedScenarioIndex] && (
-          <div className="bg-white rounded-2xl p-6 border border-indigo-200 shadow-sm space-y-5 animate-in fade-in">
+          <div key={selectedScenarioIndex} className="bg-white rounded-2xl p-6 border border-indigo-200 shadow-card space-y-5 tab-panel-enter">
             
             {/* Header del Escenario */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -605,9 +606,9 @@ export const JurisprudenceFinderView: React.FC<JurisprudenceFinderViewProps> = (
       {/* ===================================================================== */}
       {/* 6. MODAL DE PROVIDENCIA: DETALLE TEXTUAL Y RATIO DECIDENDI           */}
       {/* ===================================================================== */}
-      {activeRuling && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95">
+      <ModalShell isOpen={!!activeRuling} onClose={() => setActiveRuling(null)} maxWidthClass="max-w-2xl">
+        {activeRuling && (
+          <div className="bg-white rounded-2xl shadow-elevated border border-slate-200/90 w-full max-h-[85vh] flex flex-col overflow-hidden">
             {/* Header del Modal */}
             <div className="p-5 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-start justify-between gap-4 border-b border-slate-800">
               <div className="space-y-1">
@@ -686,7 +687,7 @@ export const JurisprudenceFinderView: React.FC<JurisprudenceFinderViewProps> = (
                     handleInjectInDraft(activeRuling);
                     setActiveRuling(null);
                   }}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm flex items-center gap-1.5 btn-press"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Inyectar en Borrador (Word)</span>
@@ -694,8 +695,8 @@ export const JurisprudenceFinderView: React.FC<JurisprudenceFinderViewProps> = (
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
 
     </div>
   );
